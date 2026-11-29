@@ -381,11 +381,11 @@
 
       <!-- Right Action Controls -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button id="directIndexDownloadBtn" onclick="exportPublishReadyHTML()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow flex items-center gap-1 border border-white">
+        <button id="directIndexDownloadBtn" onclick="exportPublishReadyHTML()" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 shadow flex items-center gap-1 border border-white">
           <span>⬇</span>
           <span>index.html ডাউনলোড</span>
         </button>
-        <button id="publishQuickBtn" onclick="switchTab('publish')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow flex items-center gap-1 border border-emerald-300/40">
+        <button id="publishQuickBtn" onclick="switchTab('publish')" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow flex items-center gap-1 border border-emerald-300/40">
           <span>🌐</span>
           <span class="hidden sm:inline">পাবলিশ ও ডাউনলোড</span>
           <span class="sm:hidden">পাবলিশ</span>
@@ -499,7 +499,7 @@
     </div>
 
     <!-- CONTEXTUAL SUB-NAVIGATION FOR REPORTS HUB (রিপোর্ট: ব্যক্তিগত, সাংগঠনিক মাসিক, সমষ্টিক, বিনিয়োগ বা DPS হিসেব) -->
-    <div id="reportsHubBanner" class="minimal-card p-4 space-y-3 no-print">
+    <div id="reportsHubBanner" class="minimal-card p-4 space-y-3 no-print hidden">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
         <div>
           <h2 class="text-sm sm:text-base font-bold text-purple-950">📑 রিপোর্ট কেন্দ্র (ব্যক্তিগত, সাংগঠনিক মাসিক, সমষ্টিক ও বিনিয়োগ/DPS হিসাব)</h2>
@@ -514,7 +514,7 @@
         <button id="repSubBtn-orgmonthly" onclick="setReportsSubMode('orgmonthly')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">📅 সাংগঠনিক মাসিক রিপোর্ট</button>
         <button id="repSubBtn-collective" onclick="setReportsSubMode('collective')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">📊 সমষ্টিক রিপোর্ট (২৫ সদস্য)</button>
         <button id="repSubBtn-dps" onclick="setReportsSubMode('dps')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">🏦 বিনিয়োগ বা DPS হিসেব</button>
-        <button id="repSubBtn-publish" onclick="setReportsSubMode('publish')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-900 text-white shadow-sm">🌐 অনলাইন পাবলিশ ও ব্যাকআপ</button>
+        <button id="repSubBtn-publish" onclick="setReportsSubMode('publish')" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-900 text-white shadow-sm">🌐 অনলাইন পাবলিশ ও ব্যাকআপ</button>
       </div>
 
       <!-- Dedicated Organizational Monthly Report Card (সাংগঠনিক মাসিক রিপোর্ট) -->
@@ -748,7 +748,7 @@
     </div>
 
     <!-- ==================== TAB 1: DASHBOARD & MEMBERS ==================== -->
-    <section id="tab-dashboard" class="space-y-5 hidden">
+    <section id="tab-dashboard" class="space-y-5">
 
       <!-- Minimal Quick Status Strip -->
       <div class="minimal-card px-3.5 py-2.5 flex items-center justify-between gap-2 flex-wrap">
@@ -762,9 +762,13 @@
           <button onclick="switchTab('profile')" class="px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-900 font-semibold text-xs transition">
             📷 ছবি ও ডকুমেন্ট আপলোড পেজ
           </button>
-          <button onclick="switchTab('publish')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-xs transition">
+          <button id="dashboardPublishGuideBtn" onclick="switchTab(\'publish\')" class="hidden px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-xs transition">
             🌐 ফ্রি পাবলিশ গাইড
           </button>
+            <button id="payDepositPublicBtn" onclick="openPaymentOptionsModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-600 hover:to-teal-600 text-white shadow-lg shadow-emerald-500/30 ring-2 ring-emerald-300/70 flex items-center gap-1.5 whitespace-nowrap transition transform hover:scale-[1.02]">
+              <span class="text-base">💳</span>
+              <span>আপনার চাঁদা জমা করুন</span>
+            </button>
         </div>
       </div>
 
@@ -3809,7 +3813,7 @@
 
 
     <!-- ==================== TAB 5: PUBLISH ONLINE, FULL PDF REPORT & BACKUP ==================== -->
-    <section id="tab-publish" class="space-y-5">
+    <section id="tab-publish" class="space-y-5 hidden">
 
       <!-- 1-CLICK PUBLISH READY EXPORT -->
       <div class="bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white rounded-2xl p-5 shadow-xl border-2 border-emerald-400 space-y-4">
@@ -4676,7 +4680,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION -->
-  <div id="toastNotice" class="fixed top-16 right-4 z-50 max-w-xs bg-purple-950 text-white px-4 py-3 rounded-xl shadow-2xl border-l-4 border-sky-400 text-xs font-semibold no-print">⏳ সরাসরি গিটহাব লাইভ সার্ভারে আপডেট পাঠানো হচ্ছে...</div>
+  <div id="toastNotice" class="hidden fixed top-16 right-4 z-50 max-w-xs bg-purple-950 text-white px-4 py-3 rounded-xl shadow-2xl border-l-4 border-sky-400 text-xs font-semibold no-print">⏳ সরাসরি গিটহাব লাইভ সার্ভারে আপডেট পাঠানো হচ্ছে...</div>
 
   <!-- APPLICATION SCRIPT -->
   <script>
@@ -5165,6 +5169,11 @@
     }
 
     function setReportsSubMode(mode, skipScroll) {
+      if (mode === 'publish' && !appState.adminUnlocked) {
+        showToast('🔒 পাবলিশ ও ডাউনলোড প্যানেল শুধুমাত্র অ্যাডমিনের জন্য সংরক্ষিত।');
+        requireAdminUnlocked(() => setReportsSubMode('publish', skipScroll));
+        return;
+      }
       reportsSubMode = mode;
       const modes = ['personal', 'orgmonthly', 'collective', 'dps', 'publish'];
       modes.forEach(m => {
@@ -5335,6 +5344,11 @@
         reportsSubMode = 'dps';
         switchMainSection('reports');
       } else if (tabName === 'publish') {
+        if (!appState.adminUnlocked) {
+          showToast('🔒 পাবলিশ ও ডাউনলোড প্যানেল শুধুমাত্র অ্যাডমিনের জন্য সংরক্ষিত।');
+          requireAdminUnlocked(() => switchTab('publish'));
+          return;
+        }
         reportsSubMode = 'publish';
         switchMainSection('reports');
       }
@@ -6144,6 +6158,11 @@
     }
 
     function exportPublishReadyHTML() {
+      if (!appState.adminUnlocked) {
+        showToast('🔒 index.html ডাউনলোড ও পাবলিশ শুধুমাত্র অ্যাডমিনের জন্য সংরক্ষিত।');
+        requireAdminUnlocked(() => exportPublishReadyHTML());
+        return;
+      }
       const fullHtml = buildPublishReadyHTMLString();
 
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
@@ -7245,6 +7264,534 @@
     }
 
 
+
+    // === PAYMENT OPTIONS MODAL LOGIC (ব্যাংক, বিকাশ, নগদ, ক্যাশ, Bangla QR) ===
+    let activePaymentMethod = 'bank';
+
+    function getPaymentConfig() {
+      const firstBank = (Array.isArray(appState.bankSchemes) && appState.bankSchemes[0]) ? appState.bankSchemes[0] : {};
+      const defaults = {
+        bankName: firstBank.bankName || 'আল-আরাফাহ্ ইসলামী ব্যাংক পিএলসি',
+        bankBranch: firstBank.branchName || 'বাঙ্গরা বাজার / মুরাদনগর শাখা',
+        bankAccName: (appState.orgIdentity && appState.orgIdentity.orgName) || 'আল ফালাহ সমবায় সমিতি',
+        bankAccNo: firstBank.accountNo || 'DPS-2026-001',
+        bkashNo: '01621861631',
+        bkashType: 'Personal (Send Money)',
+        nagadNo: '01621861631',
+        nagadType: 'Personal (Send Money)',
+        cashNote: 'সমিতির কোষাধ্যক্ষ / সভাপতি বরাবর সরাসরি নগদ (Cash) ২,০০০ ৳ জমা দিয়ে ডিজিটাল রশিদ সংগ্রহ করুন।',
+        banglaQrImg: ''
+      };
+      if (!appState.paymentConfig || typeof appState.paymentConfig !== 'object') {
+        appState.paymentConfig = Object.assign({}, defaults);
+      } else {
+        appState.paymentConfig = Object.assign({}, defaults, appState.paymentConfig);
+      }
+      return appState.paymentConfig;
+    }
+
+    const PAYMENT_METHOD_LABELS = {
+      bank: 'ব্যাংক ট্রান্সফার (Bank)',
+      bkash: 'বিকাশ (bKash)',
+      nagad: 'নগদ (Nagad)',
+      cash: 'নগদ ক্যাশ (Cash)',
+      banglaqr: 'Bangla QR'
+    };
+
+    function populatePaymentFormDropdowns() {
+      const memSel = document.getElementById('payMemberSelect');
+      if (memSel) {
+        const cur = Number(memSel.value) || Number(selectedProfileMemberId) || 1;
+        memSel.innerHTML = appState.members.map(m =>
+          `<option value="${m.id}" ${m.id === cur ? 'selected' : ''}>#${toBengaliDigits(m.id)} — ${escapeHtmlSafe(m.name)}</option>`
+        ).join('');
+      }
+      syncPayMonthForSelectedMember();
+      togglePayTypeFields();
+    }
+
+    function syncPayMonthForSelectedMember() {
+      const memSel = document.getElementById('payMemberSelect');
+      const monthSel = document.getElementById('payMonthSelect');
+      if (!memSel || !monthSel) return;
+      const member = appState.members.find(m => m.id === Number(memSel.value)) || appState.members[0];
+      let firstDueIdx = appState.activeMonthIndex || 0;
+      if (member && member.deposits && member.deposits[firstDueIdx]) {
+        const dueIdx = BENGALI_MONTHS.findIndex((_, idx) => !member.deposits[idx]);
+        if (dueIdx !== -1) firstDueIdx = dueIdx;
+      }
+      monthSel.innerHTML = BENGALI_MONTHS.map((mName, idx) => {
+        const isPaid = Boolean(member && member.deposits && member.deposits[idx]);
+        return `<option value="${idx}" ${idx === firstDueIdx ? 'selected' : ''}>মাস ${toBengaliDigits(idx + 1)}: ${escapeHtmlSafe(mName)} ${isPaid ? '(পরিশোধিত ✓)' : '(বাকি)'}</option>`;
+      }).join('');
+    }
+
+    function togglePayTypeFields() {
+      const typeSel = document.getElementById('payTypeSelect');
+      const monthWrap = document.getElementById('payMonthWrap');
+      const customWrap = document.getElementById('payCustomAmountWrap');
+      const isExtra = typeSel && typeSel.value === 'extra';
+      if (monthWrap) monthWrap.classList.toggle('hidden', isExtra);
+      if (customWrap) customWrap.classList.toggle('hidden', !isExtra);
+    }
+
+    function openPaymentOptionsModal(initialMethod) {
+      if (initialMethod) activePaymentMethod = initialMethod;
+      const modal = document.getElementById('paymentOptionsModal');
+      if (modal) modal.classList.remove('hidden');
+      const editWrap = document.getElementById('paymentAdminEditWrap');
+      if (editWrap) editWrap.classList.toggle('hidden', !appState.adminUnlocked);
+      const resBox = document.getElementById('autoReceiptResultBox');
+      if (resBox) resBox.classList.add('hidden');
+      populatePaymentFormDropdowns();
+      selectPaymentMethod(activePaymentMethod);
+    }
+
+    function generateReceiptJPEGDataURL(receiptData) {
+      return new Promise((resolve) => {
+        const W = 900, H = 1040;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        const drawAll = (logoImg) => {
+          // Crisp White Background
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, W, H);
+
+          // Outer Navy + Inner Gold Official Frame
+          ctx.strokeStyle = '#1b365d';
+          ctx.lineWidth = 8;
+          ctx.strokeRect(18, 18, W - 36, H - 36);
+          ctx.strokeStyle = '#d4a017';
+          ctx.lineWidth = 2.5;
+          ctx.strokeRect(30, 30, W - 60, H - 60);
+
+          // Subtle Centered Watermark Logo
+          if (logoImg) {
+            ctx.save();
+            ctx.globalAlpha = 0.06;
+            ctx.drawImage(logoImg, W / 2 - 190, H / 2 - 160, 380, 380);
+            ctx.restore();
+          }
+
+          // Top Navy Header Banner
+          ctx.fillStyle = '#1b365d';
+          ctx.fillRect(34, 34, W - 68, 148);
+          ctx.fillStyle = '#d4a017';
+          ctx.fillRect(34, 182, W - 68, 6);
+
+          // Header Logo
+          if (logoImg) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(108, 108, 48, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.clip();
+            ctx.drawImage(logoImg, 62, 62, 92, 92);
+            ctx.restore();
+          }
+
+          // Org Title & Subtitle
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 34px "Hind Siliguri", "Inter", sans-serif';
+          ctx.fillText(receiptData.orgName, 178, 96);
+          ctx.fillStyle = '#bae6fd';
+          ctx.font = '500 18px "Hind Siliguri", "Inter", sans-serif';
+          ctx.fillText(receiptData.orgAddress + ' • স্থাপিত: জুলাই ২০২৬', 178, 128);
+
+          // Official Receipt Pill
+          ctx.fillStyle = '#d4a017';
+          ctx.fillRect(178, 142, 310, 28);
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 16px "Hind Siliguri", "Inter", sans-serif';
+          ctx.fillText('অফিসিয়াল মানি রিসিট (MONEY RECEIPT)', 190, 162);
+
+          // Receipt Meta Row
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(54, 210, W - 108, 56);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(54, 210, W - 108, 56);
+
+          ctx.fillStyle = '#1b365d';
+          ctx.font = 'bold 19px "Hind Siliguri", "Inter", sans-serif';
+          ctx.fillText('রিসিট নং: ' + receiptData.receiptNo, 74, 245);
+          ctx.fillStyle = '#334155';
+          ctx.font = '600 18px "Hind Siliguri", "Inter", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('তারিখ ও সময়: ' + receiptData.dateTime, W - 74, 245);
+          ctx.textAlign = 'left';
+
+          // Structured Details Table
+          const rows = [
+            ['সদস্যের নাম', receiptData.memberName],
+            ['সদস্য আইডি (Member ID)', receiptData.memberIdText],
+            ['জমার বিবরণ', receiptData.purposeText],
+            ['পেমেন্ট মাধ্যম', receiptData.methodLabel],
+            ['ট্রানজেকশন আইডি / রেফারেন্স', receiptData.trxId || 'প্রযোজ্য নয়'],
+            ['জমাকৃত টাকার পরিমাণ', receiptData.amountText],
+            ['সদস্যের সর্বমোট সঞ্চয় (আপডেটেড)', receiptData.updatedTotalText]
+          ];
+
+          let y = 290;
+          const rowH = 56;
+          rows.forEach((r, idx) => {
+            const isAmount = idx === 5;
+            const isTotal = idx === 6;
+            ctx.fillStyle = isAmount ? '#ecfdf5' : (isTotal ? '#eff6ff' : (idx % 2 === 0 ? '#ffffff' : '#f8fafc'));
+            ctx.fillRect(54, y, W - 108, rowH);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(54, y, W - 108, rowH);
+
+            // Vertical divider
+            ctx.beginPath();
+            ctx.moveTo(370, y);
+            ctx.lineTo(370, y + rowH);
+            ctx.stroke();
+
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 19px "Hind Siliguri", "Inter", sans-serif';
+            ctx.fillText(r[0], 72, y + 35);
+
+            ctx.fillStyle = isAmount ? '#047857' : (isTotal ? '#1b365d' : '#0f172a');
+            ctx.font = (isAmount || isTotal ? 'bold 23px' : '600 20px') + ' "Hind Siliguri", "Inter", sans-serif';
+            ctx.fillText(String(r[1]), 390, y + 36);
+            y += rowH;
+          });
+
+          // Official Green PAID Stamp
+          ctx.save();
+          ctx.translate(W - 185, 765);
+          ctx.rotate(-0.14);
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(-105, -36, 210, 72);
+          ctx.fillStyle = 'rgba(5, 150, 105, 0.08)';
+          ctx.fillRect(-105, -36, 210, 72);
+          ctx.fillStyle = '#059669';
+          ctx.font = 'bold 26px "Hind Siliguri", "Inter", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('✓ পরিশোধিত', 0, -2);
+          ctx.font = 'bold 16px "Inter", sans-serif';
+          ctx.fillText('PAID & VERIFIED', 0, 22);
+          ctx.restore();
+
+          // Confirmation Note
+          ctx.fillStyle = '#334155';
+          ctx.font = '500 17px "Hind Siliguri", "Inter", sans-serif';
+          ctx.fillText('ধন্যবাদ! আপনার চাঁদা সফলভাবে আপনার ব্যক্তিগত হিসাবে যুক্ত করা হয়েছে।', 54, 750);
+          ctx.fillStyle = '#64748b';
+          ctx.font = '500 15px "Hind Siliguri", "Inter", sans-serif';
+          ctx.fillText('এই ডিজিটাল রিসিটটি সংরক্ষণ করুন।', 54, 778);
+
+          // Signature Lines
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(74, 910); ctx.lineTo(310, 910);
+          ctx.moveTo(W - 310, 910); ctx.lineTo(W - 74, 910);
+          ctx.stroke();
+
+          ctx.fillStyle = '#0f172a';
+          ctx.font = 'bold 18px "Hind Siliguri", "Inter", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('সদস্যের স্বাক্ষর', 192, 938);
+          ctx.fillText('কোষাধ্যক্ষ / সভাপতি', W - 192, 938);
+
+          // Footer bar
+          ctx.fillStyle = '#1b365d';
+          ctx.font = 'bold 15px "Hind Siliguri", "Inter", sans-serif';
+          ctx.fillText('• একতা • প্রগতি • নিরাপত্তা •  |  ' + receiptData.orgName, W / 2, 984);
+          ctx.textAlign = 'left';
+
+          resolve(canvas.toDataURL('image/jpeg', 0.94));
+        };
+
+        const logoSrc = appState.orgLogo || DEFAULT_LOGO_SVG;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => drawAll(img);
+        img.onerror = () => drawAll(null);
+        img.src = logoSrc;
+      });
+    }
+
+    async function submitMemberPaymentAndGenerateJPEG() {
+      const memSel = document.getElementById('payMemberSelect');
+      const typeSel = document.getElementById('payTypeSelect');
+      const monthSel = document.getElementById('payMonthSelect');
+      const customAmtInput = document.getElementById('payCustomAmountInput');
+      const trxInput = document.getElementById('payTrxIdInput');
+
+      const memberId = Number(memSel ? memSel.value : 1);
+      const member = appState.members.find(m => m.id === memberId);
+      if (!member) {
+        showToast('⚠️ অনুগ্রহ করে সদস্য নির্বাচন করুন।');
+        return;
+      }
+
+      const payType = typeSel ? typeSel.value : 'monthly';
+      const trxId = trxInput ? trxInput.value.trim() : '';
+      let paidAmount = MONTHLY_INSTALLMENT;
+      let purposeText = '';
+
+      if (payType === 'monthly') {
+        const mIdx = Number(monthSel ? monthSel.value : appState.activeMonthIndex);
+        if (!member.deposits) member.deposits = {};
+        if (member.deposits[mIdx]) {
+          showToast(`ℹ️ ${BENGALI_MONTHS[mIdx]}-এর চাঁদা ইতিমধ্যেই পরিশোধিত আছে — অন্য বকেয়া মাস বা অতিরিক্ত জমা বেছে নিন।`);
+          return;
+        }
+        member.deposits[mIdx] = true;
+        paidAmount = MONTHLY_INSTALLMENT;
+        purposeText = `মাসিক নিয়মিত চাঁদা (${BENGALI_MONTHS[mIdx]})`;
+      } else {
+        const amt = Number(customAmtInput ? customAmtInput.value : 0);
+        if (!amt || amt < 1) {
+          showToast('⚠️ সঠিক টাকার পরিমাণ লিখুন।');
+          return;
+        }
+        member.customExtraDeposit = (Number(member.customExtraDeposit) || 0) + amt;
+        paidAmount = amt;
+        purposeText = 'অতিরিক্ত / ব্রেক-ইভেন জমা (কাস্টম)';
+      }
+
+      const now = new Date();
+      const receiptNo = `AF-${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(member.id).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
+      const dateTimeStr = now.toLocaleString('bn-BD', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+      if (!Array.isArray(member.paymentLogs)) member.paymentLogs = [];
+      member.paymentLogs.unshift({
+        receiptNo,
+        date: now.toISOString(),
+        method: activePaymentMethod,
+        trxId,
+        amount: paidAmount,
+        purpose: purposeText
+      });
+
+      saveState();
+      renderAll();
+      syncPayMonthForSelectedMember();
+
+      const reg = getMemberRegularTotal(member);
+      const updatedTotal = reg.amount + (Number(member.customExtraDeposit) || 0);
+      const org = appState.orgIdentity || {};
+      const receiptData = {
+        orgName: org.orgName || 'আল ফালাহ সমবায় সমিতি',
+        orgAddress: org.address || 'যাত্রাপুর, মুরাদনগর, কুমিল্লা',
+        receiptNo,
+        dateTime: dateTimeStr,
+        memberName: member.name,
+        memberIdText: `#${toBengaliDigits(member.id)} (2026${String(member.id).padStart(5, '0')})`,
+        purposeText,
+        methodLabel: PAYMENT_METHOD_LABELS[activePaymentMethod] || activePaymentMethod,
+        trxId: trxId || (activePaymentMethod === 'cash' ? 'নগদ ক্যাশ প্রদান' : 'উল্লেখ নেই'),
+        amountText: formatBDT(paidAmount),
+        updatedTotalText: formatBDT(updatedTotal)
+      };
+
+      const jpegUrl = await generateReceiptJPEGDataURL(receiptData);
+      const safeName = String(member.name || 'Member').replace(/[^a-zA-Z0-9ঀ-৿_-]+/g, '_').slice(0, 28);
+      const fileName = `Al_Falah_Receipt_${receiptNo}_${safeName}.jpg`;
+
+      const prevImg = document.getElementById('autoReceiptPreviewImg');
+      const dlLink = document.getElementById('autoReceiptDownloadLink');
+      const resBox = document.getElementById('autoReceiptResultBox');
+      if (prevImg) prevImg.src = jpegUrl;
+      if (dlLink) {
+        dlLink.href = jpegUrl;
+        dlLink.download = fileName;
+      }
+      if (resBox) resBox.classList.remove('hidden');
+
+      // Automatically trigger JPEG receipt download!
+      triggerDataUrlDownload(jpegUrl, fileName);
+      if (trxInput) trxInput.value = '';
+      showToast(`✅ ${member.name}-এর হিসাবে ${formatBDT(paidAmount)} যোগ হয়েছে ও JPEG রিসিট ডাউনলোড হয়েছে!`);
+    }
+
+    function closePaymentOptionsModal() {
+      const modal = document.getElementById('paymentOptionsModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function copyPaymentText(val, label) {
+      if (!val) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(() => {
+          showToast(`📋 ${label} কপি হয়েছে: ${val}`);
+        }).catch(() => {
+          fallbackCopy(val);
+          showToast(`📋 ${label} কপি হয়েছে!`);
+        });
+      } else {
+        fallbackCopy(val);
+        showToast(`📋 ${label} কপি হয়েছে!`);
+      }
+    }
+
+    function selectPaymentMethod(method) {
+      activePaymentMethod = method;
+      const methods = ['bank', 'bkash', 'nagad', 'cash', 'banglaqr'];
+      const activeStyles = {
+        bank: 'border-sky-600 bg-sky-50 text-sky-950 shadow-sm',
+        bkash: 'border-pink-600 bg-pink-50 text-pink-950 shadow-sm',
+        nagad: 'border-orange-500 bg-orange-50 text-orange-950 shadow-sm',
+        cash: 'border-emerald-600 bg-emerald-50 text-emerald-950 shadow-sm',
+        banglaqr: 'border-purple-700 bg-purple-50 text-purple-950 shadow-sm'
+      };
+      methods.forEach(m => {
+        const btn = document.getElementById(`payTab-${m}`);
+        if (btn) {
+          btn.className = `p-2 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 ${m === 'banglaqr' ? 'col-span-2 sm:col-span-1 ' : ''}${m === method ? activeStyles[m] : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'}`;
+        }
+      });
+
+      const methodBadge = document.getElementById('paySelectedMethodBadge');
+      if (methodBadge) methodBadge.textContent = PAYMENT_METHOD_LABELS[method] || method;
+      const cfg = getPaymentConfig();
+      const box = document.getElementById('paymentMethodDetailsBox');
+      if (!box) return;
+
+      if (method === 'bank') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <span class="text-sm font-bold text-sky-950">🏦 ব্যাংক ট্রান্সফার / জমা (Bank Transfer)</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">অফিসিয়াল হিসাব</span>
+          </div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between gap-2"><span class="text-slate-500">ব্যাংকের নাম:</span><strong class="text-slate-900 text-right">${escapeHtmlSafe(cfg.bankName)}</strong></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">শাখা:</span><strong class="text-slate-900 text-right">${escapeHtmlSafe(cfg.bankBranch)}</strong></div>
+            <div class="flex justify-between gap-2"><span class="text-slate-500">হিসাবের নাম:</span><strong class="text-slate-900 text-right">${escapeHtmlSafe(cfg.bankAccName)}</strong></div>
+            <div class="flex items-center justify-between gap-2 bg-white p-2 rounded-xl border border-slate-200 mt-1">
+              <div><span class="text-slate-500 block text-[10px]">হিসাব নম্বর (Account No)</span><strong class="text-sm text-sky-950">${escapeHtmlSafe(cfg.bankAccNo)}</strong></div>
+              <button onclick="copyPaymentText('${escapeHtmlSafe(cfg.bankAccNo)}', 'হিসাব নম্বর')" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">কপি করুন</button>
+            </div>
+          </div>
+        `;
+      } else if (method === 'bkash') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between border-b border-pink-200 pb-2">
+            <span class="text-sm font-bold text-pink-900">💗 বিকাশ (bKash) পেমেন্ট</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-pink-100 text-pink-800">${escapeHtmlSafe(cfg.bkashType)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-pink-200">
+            <div>
+              <span class="text-[10px] text-slate-500 block">বিকাশ নম্বর</span>
+              <strong class="text-base text-pink-700 tracking-wide">${escapeHtmlSafe(cfg.bkashNo)}</strong>
+            </div>
+            <button onclick="copyPaymentText('${escapeHtmlSafe(cfg.bkashNo)}', 'বিকাশ নম্বর')" class="px-3.5 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold">নম্বর কপি</button>
+          </div>
+          <p class="text-xs text-slate-600">📌 বিকাশ অ্যাপ থেকে <strong>Send Money</strong> অপশনে গিয়ে <strong>২,০০০ ৳</strong> পাঠান এবং রেফারেন্সে আপনার <strong>সদস্য আইডি</strong> (যেমন: #1) লিখুন।</p>
+        `;
+      } else if (method === 'nagad') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between border-b border-orange-200 pb-2">
+            <span class="text-sm font-bold text-orange-900">🧡 নগদ (Nagad) পেমেন্ট</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">${escapeHtmlSafe(cfg.nagadType)}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-xl border border-orange-200">
+            <div>
+              <span class="text-[10px] text-slate-500 block">নগদ নম্বর</span>
+              <strong class="text-base text-orange-700 tracking-wide">${escapeHtmlSafe(cfg.nagadNo)}</strong>
+            </div>
+            <button onclick="copyPaymentText('${escapeHtmlSafe(cfg.nagadNo)}', 'নগদ নম্বর')" class="px-3.5 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold">নম্বর কপি</button>
+          </div>
+          <p class="text-xs text-slate-600">📌 নগদ অ্যাপ থেকে <strong>Send Money</strong> অপশনে গিয়ে <strong>২,০০০ ৳</strong> পাঠান এবং রেফারেন্সে আপনার <strong>সদস্য আইডি</strong> লিখুন।</p>
+        `;
+      } else if (method === 'cash') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+            <span class="text-sm font-bold text-emerald-950">💵 সরাসরি নগদ (Cash) জমা</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">হ্যান্ড-টু-হ্যান্ড</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed bg-white p-3 rounded-xl border border-emerald-200">${escapeHtmlSafe(cfg.cashNote)}</p>
+          <div class="text-[11px] text-slate-500">📍 ঠিকানা: ${escapeHtmlSafe((appState.orgIdentity && appState.orgIdentity.address) || 'যাত্রাপুর, মুরাদনগর, কুমিল্লা')}</div>
+        `;
+      } else if (method === 'banglaqr') {
+        box.innerHTML = `
+          <div class="flex items-center justify-between border-b border-purple-200 pb-2">
+            <span class="text-sm font-bold text-purple-950">📲 Bangla QR (বাংলা কিউআর) পেমেন্ট</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-900">সকল ব্যাংক ও MFS</span>
+          </div>
+          <div class="bg-white rounded-xl border border-purple-200 p-4 text-center space-y-2">
+            ${cfg.banglaQrImg
+              ? `<img src="${cfg.banglaQrImg}" alt="Bangla QR Code" class="mx-auto max-h-56 w-auto rounded-lg border border-slate-200 shadow-sm">`
+              : `<div class="py-6 px-4 rounded-xl border-2 border-dashed border-purple-300 bg-purple-50/40 text-xs text-purple-900 space-y-1">
+                  <div class="text-3xl">📲</div>
+                  <div class="font-bold">সমিতির Bangla QR কোড এখানে প্রদর্শিত হবে</div>
+                  <div class="text-[11px] text-slate-500">যেকোনো ব্যাংক অ্যাপ, বিকাশ, নগদ বা রকেট থেকে Bangla QR স্ক্যান করে সরাসরি চাঁদা জমা করা যাবে।${appState.adminUnlocked ? ' (নিচের এডিট অপশন থেকে QR ছবি আপলোড করুন)' : ''}</div>
+                </div>`
+            }
+            <p class="text-[11px] text-slate-600">যেকোনো ব্যাংক অ্যাপ অথবা বিকাশ/নগদ/রকেট থেকে Bangla QR স্ক্যান করে ২,০০০ ৳ পরিশোধ করুন।</p>
+          </div>
+        `;
+      }
+    }
+
+    function togglePaymentAdminEditForm() {
+      requireAdminUnlocked(() => {
+        const form = document.getElementById('paymentAdminEditForm');
+        if (!form) return;
+        const willShow = form.classList.contains('hidden');
+        form.classList.toggle('hidden', !willShow);
+        if (willShow) {
+          const cfg = getPaymentConfig();
+          const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+          setV('payEditBankName', cfg.bankName);
+          setV('payEditBankBranch', cfg.bankBranch);
+          setV('payEditBankAccName', cfg.bankAccName);
+          setV('payEditBankAccNo', cfg.bankAccNo);
+          setV('payEditBkashNo', cfg.bkashNo);
+          setV('payEditBkashType', cfg.bkashType);
+          setV('payEditNagadNo', cfg.nagadNo);
+          setV('payEditNagadType', cfg.nagadType);
+          setV('payEditCashNote', cfg.cashNote);
+        }
+      });
+    }
+
+    function handleBanglaQrUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      requireAdminUnlocked(() => {
+        compressImageFile(file, 650, 0.85).then(dataUrl => {
+          const cfg = getPaymentConfig();
+          cfg.banglaQrImg = dataUrl;
+          saveState();
+          selectPaymentMethod('banglaqr');
+          showToast('✅ Bangla QR ছবি আপলোড ও সংরক্ষিত হয়েছে!');
+        }).catch(() => showToast('❌ ছবি আপলোড করতে সমস্যা হয়েছে।'));
+      });
+    }
+
+    function savePaymentConfigFromForm() {
+      requireAdminUnlocked(() => {
+        const cfg = getPaymentConfig();
+        const getV = (id) => { const el = document.getElementById(id); return el ? el.value.trim() : ''; };
+        cfg.bankName = getV('payEditBankName') || cfg.bankName;
+        cfg.bankBranch = getV('payEditBankBranch') || cfg.bankBranch;
+        cfg.bankAccName = getV('payEditBankAccName') || cfg.bankAccName;
+        cfg.bankAccNo = getV('payEditBankAccNo') || cfg.bankAccNo;
+        cfg.bkashNo = getV('payEditBkashNo') || cfg.bkashNo;
+        cfg.bkashType = getV('payEditBkashType') || cfg.bkashType;
+        cfg.nagadNo = getV('payEditNagadNo') || cfg.nagadNo;
+        cfg.nagadType = getV('payEditNagadType') || cfg.nagadType;
+        cfg.cashNote = getV('payEditCashNote') || cfg.cashNote;
+        saveState();
+        const form = document.getElementById('paymentAdminEditForm');
+        if (form) form.classList.add('hidden');
+        selectPaymentMethod(activePaymentMethod);
+        showToast('✅ পেমেন্ট তথ্য সংরক্ষিত হয়েছে!');
+      });
+    }
+
     // === OFFICIAL SINGLE-PAGE A4 MEMBERSHIP FORM & ADMIN-ONLY PDF MODULE ===
     function escapeHtmlSafe(str) {
       if (str === null || str === undefined) return '';
@@ -7307,6 +7854,22 @@
       if (printBtn) printBtn.classList.toggle('hidden', !unlocked);
       if (notice) notice.classList.toggle('hidden', unlocked);
       if (topRecLabel) topRecLabel.textContent = unlocked ? '⬇ পিডিএফ (PDF) রশিদ' : '🔒 PDF রশিদ (অ্যাডমিন)';
+      const payEditWrap = document.getElementById('paymentAdminEditWrap');
+      if (payEditWrap) payEditWrap.classList.toggle('hidden', !unlocked);
+      ['directIndexDownloadBtn', 'publishQuickBtn', 'repSubBtn-publish', 'dashboardPublishGuideBtn'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', !unlocked);
+      });
+      if (!unlocked) {
+        const secPub = document.getElementById('tab-publish');
+        if (secPub) secPub.classList.add('hidden');
+        if (typeof reportsSubMode !== 'undefined' && reportsSubMode === 'publish') {
+          reportsSubMode = 'collective';
+          if (typeof activeMainSection !== 'undefined' && activeMainSection === 'reports') {
+            setReportsSubMode('collective', true);
+          }
+        }
+      }
     }
 
     function renderDigitCells(str) {
@@ -7616,4 +8179,166 @@
     });
   </script>
 
-<grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration></body></html>
+<grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration>
+  <!-- Floating Eye-Catching Bottom-Right Pay Button -->
+  <button id="floatingPayDepositBtn" onclick="openPaymentOptionsModal()" class="fixed bottom-20 right-4 z-40 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-600 hover:to-teal-600 text-white shadow-2xl shadow-emerald-600/40 ring-2 ring-white/90 flex items-center gap-2 transition transform hover:scale-105 no-print">
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping absolute -top-0.5 -right-0.5"></span>
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-300 absolute -top-0.5 -right-0.5"></span>
+    <span class="text-base">💳</span>
+    <span>আপনার চাঁদা জমা করুন</span>
+  </button>
+
+
+  <!-- PAYMENT OPTIONS MODAL (আপনার চাঁদা জমা করুন: ব্যাংক, বিকাশ, নগদ, ক্যাশ, Bangla QR) -->
+  <div id="paymentOptionsModal" class="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm hidden flex items-center justify-center p-3 sm:p-4 no-print" onclick="if(event.target===this) closePaymentOptionsModal()">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-xl max-h-[92vh] overflow-y-auto">
+      <!-- Modal Header -->
+      <div class="bg-[#240631] text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 sticky top-0 z-10">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-base">💳</span>
+            <h3 class="text-sm sm:text-base font-bold">আপনার চাঁদা জমা করুন</h3>
+          </div>
+          <p class="text-[11px] text-sky-200 mt-0.5">মাসিক নির্ধারিত চাঁদা: ২,০০০ ৳ • নিচের যেকোনো মাধ্যম বেছে নিন</p>
+        </div>
+        <button onclick="closePaymentOptionsModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <!-- 5 Payment Method Selector Pills -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+          <button id="payTab-bank" onclick="selectPaymentMethod('bank')" class="p-2 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1">
+            <span class="text-lg">🏦</span>
+            <span class="text-[11px] font-bold">ব্যাংক</span>
+          </button>
+          <button id="payTab-bkash" onclick="selectPaymentMethod('bkash')" class="p-2 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1">
+            <span class="text-lg">💗</span>
+            <span class="text-[11px] font-bold">বিকাশ</span>
+          </button>
+          <button id="payTab-nagad" onclick="selectPaymentMethod('nagad')" class="p-2 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1">
+            <span class="text-lg">🧡</span>
+            <span class="text-[11px] font-bold">নগদ</span>
+          </button>
+          <button id="payTab-cash" onclick="selectPaymentMethod('cash')" class="p-2 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1">
+            <span class="text-lg">💵</span>
+            <span class="text-[11px] font-bold">ক্যাশ</span>
+          </button>
+          <button id="payTab-banglaqr" onclick="selectPaymentMethod('banglaqr')" class="p-2 rounded-xl border-2 text-center transition flex flex-col items-center justify-center gap-1 col-span-2 sm:col-span-1">
+            <span class="text-lg">📲</span>
+            <span class="text-[11px] font-bold">Bangla QR</span>
+          </button>
+        </div>
+
+        <!-- Active Payment Method Details Container -->
+        <div id="paymentMethodDetailsBox" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3"></div>
+
+        <!-- MEMBER AUTO-CREDIT PAYMENT CONFIRMATION & INSTANT JPEG RECEIPT FORM -->
+        <div class="rounded-2xl border-2 border-emerald-300 bg-emerald-50/50 p-3.5 sm:p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-emerald-200 pb-2">
+            <h4 class="text-xs sm:text-sm font-bold text-emerald-950 flex items-center gap-1.5">
+              <span>🧾</span>
+              <span>পেমেন্ট নিশ্চিত করুন (অটো জমা ও তাৎক্ষণিক JPEG রিসিট)</span>
+            </h4>
+            <span id="paySelectedMethodBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white">ব্যাংক</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div>
+              <label for="payMemberSelect" class="block font-bold text-slate-700 mb-1">সদস্য নির্বাচন করুন *</label>
+              <select id="payMemberSelect" onchange="syncPayMonthForSelectedMember()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-900"></select>
+            </div>
+            <div>
+              <label for="payTypeSelect" class="block font-bold text-slate-700 mb-1">জমার ধরন *</label>
+              <select id="payTypeSelect" onchange="togglePayTypeFields()" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-900">
+                <option value="monthly">মাসিক নিয়মিত চাঁদা (২,০০০ ৳)</option>
+                <option value="extra">অতিরিক্ত / ব্রেক-ইভেন জমা (কাস্টম)</option>
+              </select>
+            </div>
+            <div id="payMonthWrap">
+              <label for="payMonthSelect" class="block font-bold text-slate-700 mb-1">কোন মাসের চাঁদা? *</label>
+              <select id="payMonthSelect" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900"></select>
+            </div>
+            <div id="payCustomAmountWrap" class="hidden">
+              <label for="payCustomAmountInput" class="block font-bold text-slate-700 mb-1">টাকার পরিমাণ (৳) *</label>
+              <input id="payCustomAmountInput" type="number" min="100" step="100" value="2000" placeholder="যেমন: 5000" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-900">
+            </div>
+            <div>
+              <label for="payTrxIdInput" class="block font-bold text-slate-700 mb-1">ট্রানজেকশন আইডি / রেফারেন্স (TrxID)</label>
+              <input id="payTrxIdInput" type="text" placeholder="যেমন: TRX8A92B4 বা ক্যাশ" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 bg-white font-semibold text-slate-900">
+            </div>
+          </div>
+
+          <button onclick="submitMemberPaymentAndGenerateJPEG()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition">
+            <span>✅</span>
+            <span>পেমেন্ট সম্পন্ন করুন ও JPEG রিসিট ডাউনলোড নিন</span>
+          </button>
+
+          <!-- Generated Auto JPEG Receipt Preview Box -->
+          <div id="autoReceiptResultBox" class="hidden pt-2 border-t border-emerald-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-900">🎉 আপনার হিসাব আপডেট হয়েছে ও JPEG রিসিট তৈরি হয়েছে!</span>
+              <a id="autoReceiptDownloadLink" href="#" download="Al_Falah_Receipt.jpg" class="px-3 py-1.5 rounded-lg bg-[#1b365d] hover:bg-slate-800 text-white text-xs font-bold shrink-0">⬇ JPEG ডাউনলোড</a>
+            </div>
+            <img id="autoReceiptPreviewImg" src="" alt="স্বয়ংক্রিয় মানি রিসিট" class="w-full max-w-md mx-auto rounded-xl border border-slate-300 shadow-sm">
+          </div>
+        </div>
+
+        <!-- Admin-Only Edit Toggle & Form -->
+        <div id="paymentAdminEditWrap" class="hidden border-t border-slate-200 pt-3 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-purple-950">⚙️ অ্যাডমিন পেমেন্ট সেটিংস (নম্বর ও QR আপডেট)</span>
+            <button onclick="togglePaymentAdminEditForm()" id="paymentAdminEditToggleBtn" class="px-3 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-950 text-xs font-bold">এডিট করুন</button>
+          </div>
+          <div id="paymentAdminEditForm" class="hidden space-y-2.5 bg-purple-50/50 p-3 rounded-xl border border-purple-200 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">ব্যাংকের নাম</label>
+                <input id="payEditBankName" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">শাখার নাম</label>
+                <input id="payEditBankBranch" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">হিসাবের নাম (Account Name)</label>
+                <input id="payEditBankAccName" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">হিসাব নম্বর (Account No)</label>
+                <input id="payEditBankAccNo" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">বিকাশ নম্বর (bKash)</label>
+                <input id="payEditBkashNo" type="text" placeholder="01XXXXXXXXX" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">বিকাশ ধরন (Personal/Merchant)</label>
+                <input id="payEditBkashType" type="text" placeholder="Personal / Send Money" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">নগদ নম্বর (Nagad)</label>
+                <input id="payEditNagadNo" type="text" placeholder="01XXXXXXXXX" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-0.5">নগদ ধরন (Personal/Merchant)</label>
+                <input id="payEditNagadType" type="text" placeholder="Personal / Send Money" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-0.5">ক্যাশ জমা দেওয়ার নির্দেশনা / দায়িত্বপ্রাপ্ত ব্যক্তি</label>
+              <input id="payEditCashNote" type="text" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white">
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-0.5">Bangla QR কোড ছবি আপলোড করুন</label>
+              <input id="payEditBanglaQrFile" type="file" accept="image/*" onchange="handleBanglaQrUpload(event)" class="w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-purple-900 file:text-white file:font-bold">
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+              <button onclick="savePaymentConfigFromForm()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">💾 সংরক্ষণ করুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body></html>
