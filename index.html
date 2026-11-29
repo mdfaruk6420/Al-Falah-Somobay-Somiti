@@ -126,94 +126,201 @@
       background-color: #f0f9ff;
     }
 
-    /* === SMART AUTO-GENERATED MEMBER FORM & ADMIN-ONLY PDF STYLES === */
-    .smart-form-paper {
+    /* === OFFICIAL SINGLE-PAGE A4 MEMBERSHIP FORM (NAVY + GOLD) & ADMIN-ONLY PDF === */
+    .a4-form-viewport-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: 6px 0 12px 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .a4-member-sheet {
       position: relative;
+      width: 794px;
+      height: 1122px;
+      margin: 0 auto;
       background: #ffffff;
-      border: 2px solid #3b0d4c;
-      border-radius: 14px;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+      padding: 24px 32px 18px 32px;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(36, 6, 49, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
     }
-    .smart-form-top-accent {
-      height: 6px;
-      background: linear-gradient(90deg, #240631 0%, #6b21a8 45%, #f59e0b 75%, #059669 100%);
+    .a4-member-sheet.pdf-export-mode {
+      border: none !important;
+      box-shadow: none !important;
+      margin: 0 !important;
     }
-    .smart-form-watermark {
+    .a4-sheet-watermark {
       position: absolute;
-      top: 52%;
+      top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 280px;
-      height: 280px;
-      object-fit: contain;
+      width: 390px;
+      height: 390px;
       opacity: 0.055;
       pointer-events: none;
       z-index: 0;
     }
-    .smart-form-content {
+    .a4-sheet-inner {
       position: relative;
       z-index: 1;
-    }
-    .smart-form-section-title {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #240631;
-      background: linear-gradient(90deg, #f3e8ff 0%, #f8fafc 100%);
-      border-left: 4px solid #3b0d4c;
-      padding: 6px 12px;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 10px;
+      flex-direction: column;
+      height: 100%;
+      justify-content: space-between;
     }
-    .smart-info-table {
+    .a4-gold-divider {
+      height: 2.5px;
+      background: linear-gradient(90deg, #1b365d 0%, #c89b3c 50%, #1b365d 100%);
+      margin: 6px 0 8px 0;
+    }
+    .a4-section-bar {
+      background: #1b365d;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-left: 5px solid #d4a017;
+      border-radius: 3px;
+      margin: 7px 0 6px 0;
+      letter-spacing: 0.1px;
+    }
+    .a4-field-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
+      font-size: 11.5px;
     }
-    .smart-info-table td {
-      padding: 6px 10px;
-      border: 1px solid #e2e8f0;
-      vertical-align: top;
+    .a4-field-table td {
+      padding: 4px 7px;
+      border: 1px solid #cbd5e1;
+      vertical-align: middle;
+      line-height: 1.3;
     }
-    .smart-info-label {
-      width: 22%;
-      background: #f8fafc;
-      color: #475569;
-      font-weight: 600;
+    .a4-lbl {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 700;
+      width: 21%;
       white-space: nowrap;
     }
-    .smart-info-value {
-      width: 28%;
+    .a4-val {
+      background: #ffffff;
       color: #0f172a;
       font-weight: 600;
+      width: 29%;
     }
-    .smart-month-chip {
-      border-radius: 6px;
-      padding: 3px 4px;
-      font-size: 10px;
-      line-height: 1.2;
-      text-align: center;
-      border: 1px solid #e2e8f0;
-    }
-    .smart-month-chip.paid {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
-      color: #065f46;
-      font-weight: 700;
-    }
-    .smart-month-chip.due {
+    .a4-photo-frame {
+      width: 102px;
+      height: 120px;
+      border: 2px solid #d4a017;
+      border-radius: 4px;
       background: #f8fafc;
-      border-color: #e2e8f0;
-      color: #64748b;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 2px;
     }
-    .smart-form-avoid-break {
-      page-break-inside: avoid;
-      break-inside: avoid;
+    .a4-photo-frame-sm {
+      width: 88px;
+      height: 102px;
+      border: 2px solid #d4a017;
+      border-radius: 4px;
+      background: #f8fafc;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+    .a4-photo-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .a4-id-box {
+      border: 1.5px solid #d4a017;
+      background: #fffbeb;
+      border-radius: 4px;
+      padding: 4px 8px;
+      text-align: center;
+    }
+    .a4-digit-cells {
+      display: inline-flex;
+      gap: 2px;
+      margin-top: 2px;
+    }
+    .a4-digit-cell {
+      width: 16px;
+      height: 18px;
+      border: 1px solid #1b365d;
+      background: #ffffff;
+      color: #1b365d;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .a4-doc-box {
+      border: 1.5px solid #94a3b8;
+      border-radius: 6px;
+      background: #f8fafc;
+      padding: 5px 8px;
+      height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .a4-doc-img-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 3px;
+    }
+    .a4-doc-img {
+      max-width: 100%;
+      max-height: 104px;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+    .a4-office-box {
+      border: 1.5px solid #1b365d;
+      border-radius: 4px;
+      padding: 7px 12px 8px 12px;
+      background: #f8fafc;
+    }
+    .a4-decl-list {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 10.5px;
+      line-height: 1.42;
+      color: #1e293b;
+    }
+    .a4-decl-list li {
+      margin-bottom: 2px;
     }
     @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
       body.admin-locked-mode #printableSmartMemberForm,
       body.admin-locked-mode #printableReceiptCard,
       body.admin-locked-mode #fullGroupReportPrintable,
@@ -231,6 +338,12 @@
         border: 2px dashed #fda4af;
         border-radius: 12px;
         margin: 24px;
+      }
+      .a4-member-sheet {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: avoid;
       }
     }
 
@@ -311,7 +424,7 @@
               <span class="text-[11px] text-purple-700 font-bold">PDF/Excel</span>
             </button>
             <button onclick="openMemberSmartForm(selectedProfileMemberId || 1); closeThreeDotMenu();" class="w-full text-left px-4 py-2 text-xs sm:text-sm hover:bg-purple-50 flex items-center justify-between font-semibold text-purple-950 border-t border-slate-100">
-              <span>📋 স্মার্ট সদস্য তথ্য ফরম (অটো)</span>
+              <span>📋 স্মার্ট সদস্য তথ্য ফরম (অটো A4)</span>
               <span class="text-[11px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">২৫ ফরম</span>
             </button>
             <button onclick="switchMainSection('identity'); closeThreeDotMenu();" class="w-full text-left px-4 py-2 text-xs sm:text-sm hover:bg-purple-50 flex items-center justify-between font-semibold border-b border-slate-100">
@@ -345,7 +458,6 @@
         <button id="topNav-smartform" onclick="openMemberSmartForm(selectedProfileMemberId || 1)" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-amber-200 hover:bg-white/10 transition">
           📋 সদস্য তথ্য ফরম
         </button>
-
         <button id="topNav-breakeven" onclick="switchMainSection('breakeven')" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap text-slate-200 hover:bg-white/10 transition">
           ➕ ব্রেক ইভেন বা অতিরিক্ত জমা
         </button>
@@ -1838,18 +1950,18 @@
       </div>
 
 
-      <!-- === AUTO-GENERATED SMART INDIVIDUAL MEMBER INFORMATION FORM === -->
+      <!-- === AUTO-GENERATED OFFICIAL SINGLE-PAGE A4 MEMBER INFORMATION FORM === -->
       <div id="profileSectionSmartForm" class="space-y-4 hidden">
         <!-- Smart Form Action Toolbar (No-Print) -->
-        <div class="minimal-card p-4 space-y-3 no-print border-purple-200 bg-gradient-to-r from-purple-50/70 via-white to-emerald-50/50">
+        <div class="minimal-card p-4 space-y-3 no-print border-purple-200 bg-gradient-to-r from-slate-50 via-white to-amber-50/40">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-purple-900 text-white">অটো-জেনারেটেড ফরম</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#1b365d] text-white">১ পৃষ্ঠার অফিসিয়াল A4 ফরম</span>
                 <span id="smartFormAdminStatusPill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-200">🔒 PDF ডাউনলোড: শুধুমাত্র অ্যাডমিন</span>
               </div>
-              <h3 class="text-base sm:text-lg font-bold text-purple-950 mt-1">📋 স্মার্ট সদস্য তথ্য ও নিবন্ধন ফরম</h3>
-              <p class="text-xs text-slate-600">প্রত্যেক সদস্যের ছবি, ব্যক্তিগত তথ্য, নমিনি ও সংযুক্ত ডকুমেন্টস স্বয়ংক্রিয়ভাবে অফিসিয়াল ফরমে সাজানো হয়েছে।</p>
+              <h3 class="text-base sm:text-lg font-bold text-[#1b365d] mt-1">📋 সদস্যপদ আবেদন ও তথ্য ফরম (অটো-জেনারেটেড)</h3>
+              <p class="text-xs text-slate-600">প্রত্যেক সদস্যের ছবি, ব্যক্তিগত তথ্য, নমিনি, NID কপি ও অঙ্গীকারনামা অফিসিয়াল ১ পৃষ্ঠার A4 ফরম্যাটে সাজানো হয়েছে।</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
               <button id="smartFormPdfDownloadBtn" onclick="downloadSmartMemberFormPDF()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white">
@@ -1863,27 +1975,24 @@
             </div>
           </div>
 
-          <!-- Admin-Only Notice Banner (visible when locked) -->
+          <!-- Admin-Only Notice Banner -->
           <div id="smartFormAdminLockNotice" class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span>🔒 <strong>অ্যাডমিন সুরক্ষা চালু:</strong> সকল সদস্য নিজ নিজ স্মার্ট তথ্য ফরম দেখতে পারবেন, তবে পিডিএফ (PDF) ডাউনলোড করার অ্যাক্সেস শুধুমাত্র অ্যাডমিনের জন্য সংরক্ষিত।</span>
+            <span>🔒 <strong>অ্যাডমিন সুরক্ষা চালু:</strong> সকল সদস্য নিজ নিজ ফরম দেখতে পারবেন, তবে ১ পৃষ্ঠার A4 পিডিএফ (PDF) ডাউনলোড করার অ্যাক্সেস শুধুমাত্র অ্যাডমিনের জন্য সংরক্ষিত।</span>
             <button onclick="requireAdminUnlocked(() => { renderSmartMemberForm(); })" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shrink-0 self-start sm:self-auto">
               🔓 অ্যাডমিন আনলক করুন
             </button>
           </div>
 
-          <!-- Quick 25-Member Switcher & Options -->
+          <!-- Quick Controls & 25-Member Switcher -->
           <div class="pt-2 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2 flex-wrap">
-              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
-                <input id="smartFormIncludeDocsToggle" type="checkbox" checked onchange="renderSmartMemberForm()" class="rounded border-slate-300 text-purple-900 focus:ring-purple-700">
-                <span>📎 সংযুক্ত NID/ডকুমেন্ট ছবি ফরম-এ দেখান</span>
-              </label>
-
-            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input id="smartFormIncludeDocsToggle" type="checkbox" checked onchange="renderSmartMemberForm()" class="rounded border-slate-300 text-[#1b365d] focus:ring-[#1b365d]">
+              <span>📎 সংযুক্ত NID/ডকুমেন্ট কপি এই ১ পৃষ্ঠাতেই দেখান</span>
+            </label>
             <div class="flex items-center gap-1.5 text-xs">
-              <button onclick="stepProfileMember(-1)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-purple-50 text-slate-700 font-bold">‹ পূর্ববর্তী</button>
-              <span id="smartFormCounterBadge" class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-950 font-bold">১ / ২৫</span>
-              <button onclick="stepProfileMember(1)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-purple-50 text-slate-700 font-bold">পরবর্তী ›</button>
+              <button onclick="stepProfileMember(-1)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold">‹ পূর্ববর্তী</button>
+              <span id="smartFormCounterBadge" class="px-2.5 py-1 rounded-lg bg-[#1b365d] text-white font-bold">১ / ২৫</span>
+              <button onclick="stepProfileMember(1)" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold">পরবর্তী ›</button>
             </div>
           </div>
 
@@ -1891,12 +2000,13 @@
           <div id="smartFormMemberQuickStrip" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
         </div>
 
-        <!-- PRINTABLE A4 SMART MEMBER INFORMATION FORM -->
-        <div id="printableSmartMemberForm" class="smart-form-paper max-w-4xl mx-auto">
-          <div class="smart-form-top-accent"></div>
-          <img id="smartFormWatermarkLogo" src="" alt="" class="smart-form-watermark">
-          <div id="smartFormBodyContent" class="smart-form-content p-5 sm:p-8 space-y-5">
-            <!-- Auto-populated dynamically by renderSmartMemberForm() -->
+        <!-- FIXED SINGLE-PAGE A4 PRINTABLE FORM WRAPPER -->
+        <div class="a4-form-viewport-wrap">
+          <div id="printableSmartMemberForm" class="a4-member-sheet">
+            <img id="smartFormWatermarkLogo" src="" alt="" class="a4-sheet-watermark">
+            <div id="smartFormBodyContent" class="a4-sheet-inner">
+              <!-- Auto-populated dynamically by renderSmartMemberForm() -->
+            </div>
           </div>
         </div>
       </div>
@@ -6254,8 +6364,8 @@
                   <span>📷 প্রোফাইল ও রশিদ</span>
                 </button>
               </div>
-              <button onclick="openMemberSmartForm(${m.id})" class="w-full py-1.5 px-2.5 rounded-xl text-xs font-bold bg-purple-50 hover:bg-purple-100 text-purple-950 border border-purple-200 transition flex items-center justify-center gap-1.5">
-                <span>📋 স্মার্ট সদস্য তথ্য ফরম দেখুন</span>
+              <button onclick="openMemberSmartForm(${m.id})" class="w-full py-1.5 px-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-[#1b365d] border border-slate-300 transition flex items-center justify-center gap-1.5">
+                <span>📋 সদস্য তথ্য ফরম (১ পৃষ্ঠা A4)</span>
               </button>
             </div>
           </div>
@@ -7135,7 +7245,7 @@
     }
 
 
-    // === AUTO-GENERATED SMART MEMBER FORM & ADMIN-ONLY PDF MODULE ===
+    // === OFFICIAL SINGLE-PAGE A4 MEMBERSHIP FORM & ADMIN-ONLY PDF MODULE ===
     function escapeHtmlSafe(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -7189,30 +7299,18 @@
       }
       if (pdfBtn) {
         pdfBtn.className = unlocked
-          ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 bg-purple-900 hover:bg-purple-800 text-white'
+          ? 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 bg-[#1b365d] hover:bg-slate-800 text-white'
           : 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white';
       }
       if (pdfIcon) pdfIcon.textContent = unlocked ? '⬇' : '🔒';
-      if (pdfText) pdfText.textContent = unlocked ? 'সদস্য তথ্য ফরম PDF ডাউনলোড' : 'PDF ডাউনলোড (শুধুমাত্র অ্যাডমিন)';
+      if (pdfText) pdfText.textContent = unlocked ? '১ পৃষ্ঠার A4 PDF ডাউনলোড' : 'PDF ডাউনলোড (শুধুমাত্র অ্যাডমিন)';
       if (printBtn) printBtn.classList.toggle('hidden', !unlocked);
       if (notice) notice.classList.toggle('hidden', unlocked);
       if (topRecLabel) topRecLabel.textContent = unlocked ? '⬇ পিডিএফ (PDF) রশিদ' : '🔒 PDF রশিদ (অ্যাডমিন)';
     }
 
-    function getMemberProfileCompleteness(member) {
-      const checks = [
-        Boolean(member.name && member.name.trim()),
-        Boolean(member.phone && member.phone.trim()),
-        Boolean(member.nid && member.nid.trim()),
-        Boolean(member.memberPhoto),
-        Boolean(member.nomineeName && member.nomineeName.trim()),
-        Boolean(member.nomineeRelation && member.nomineeRelation.trim()),
-        Boolean(member.nomineePhoto),
-        Boolean(member.memberDoc),
-        Boolean(member.nomineeDoc)
-      ];
-      const done = checks.filter(Boolean).length;
-      return Math.round((done / checks.length) * 100);
+    function renderDigitCells(str) {
+      return String(str).split('').map(ch => `<span class="a4-digit-cell">${escapeHtmlSafe(ch)}</span>`).join('');
     }
 
     function renderSmartMemberForm(memberArg) {
@@ -7226,249 +7324,217 @@
       const counterEl = document.getElementById('smartFormCounterBadge');
       if (counterEl) counterEl.textContent = `${toBengaliDigits(member.id)} / ${toBengaliDigits(appState.members.length)}`;
 
-      // Render 25-member quick pill strip
       const stripEl = document.getElementById('smartFormMemberQuickStrip');
       if (stripEl) {
         stripEl.innerHTML = appState.members.map(m => {
           const active = Number(m.id) === Number(member.id);
-          return `<button onclick="selectMemberProfile(${m.id})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition border ${active ? 'bg-purple-900 text-white border-purple-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-purple-300 hover:bg-purple-50'}">#${toBengaliDigits(m.id)} ${escapeHtmlSafe(m.name)}</button>`;
+          return `<button onclick="selectMemberProfile(${m.id})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition border ${active ? 'bg-[#1b365d] text-white border-[#1b365d] shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400 hover:bg-slate-50'}">#${toBengaliDigits(m.id)} ${escapeHtmlSafe(m.name)}</button>`;
         }).join('');
       }
 
       const org = appState.orgIdentity || {};
       const orgName = org.orgName || 'আল ফালাহ সমবায় সমিতি';
       const orgAddress = org.address || 'যাত্রাপুর, মুরাদনগর, কুমিল্লা';
-      const orgEst = org.established || 'জুলাই ২০২৬';
       const projectDuration = org.projectDurationText || 'জুলাই ২০২৬ – জুন ২০২৯ (৩ বছর / ৩৬ মাস)';
       const presidentObj = Array.isArray(org.committee)
         ? (org.committee.find(c => (c.role || '').includes('সভাপতি') && !(c.role || '').includes('সহ')) || org.committee[0])
         : null;
-      const secretaryObj = Array.isArray(org.committee)
-        ? (org.committee.find(c => (c.role || '').includes('সাধারণ সম্পাদক') || (c.role || '').includes('কোষাধ্যক্ষ')) || org.committee[1])
-        : null;
 
-      const reg = getMemberRegularTotal(member);
-      const extra = Number(member.customExtraDeposit) || 0;
-      const totalSaved = reg.amount + extra;
-      const profit = getMemberProfitShare(member);
-      const grandPayable = totalSaved + profit;
-      const pct36 = Math.round((reg.paidMonths / TOTAL_MONTHS) * 100);
-      const completeness = getMemberProfileCompleteness(member);
-      const formSerial = `AFSS-2026-${String(member.id).padStart(2, '0')}`;
-      const generatedDate = new Date().toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
-
-      let y1 = 0, y2 = 0, y3 = 0;
-      for (let i = 0; i < 36; i++) {
-        if (member.deposits && member.deposits[i]) {
-          if (i < 12) y1 += MONTHLY_INSTALLMENT;
-          else if (i < 24) y2 += MONTHLY_INSTALLMENT;
-          else y3 += MONTHLY_INSTALLMENT;
-        }
-      }
+      const uniqueMemberId = `2026${String(member.id).padStart(5, '0')}`;
+      const now = new Date();
+      const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
 
       const includeDocsToggle = document.getElementById('smartFormIncludeDocsToggle');
       const showDocsImages = includeDocsToggle ? includeDocsToggle.checked : true;
-      const show36Grid = false;
 
-      const extraDocsCount = Array.isArray(member.extraDocs) ? member.extraDocs.length : 0;
-      const isActiveMonthPaid = Boolean(member.deposits && member.deposits[appState.activeMonthIndex]);
+      const hasMemberDocImg = Boolean(member.memberDoc && (member.memberDocType === 'image' || String(member.memberDoc).startsWith('data:image/')));
+      const hasNomineeDocImg = Boolean(member.nomineeDoc && (member.nomineeDocType === 'image' || String(member.nomineeDoc).startsWith('data:image/')));
 
-      // Build 36-month mini matrix
-      const months36Html = show36Grid ? `
-        <div class="mt-3 smart-form-avoid-break">
-          <div class="text-[11px] font-bold text-slate-600 mb-1.5 flex items-center justify-between">
-            <span>৩৬ মাসের কিস্তি পরিশোধের স্থিতি (জুলাই ২০২৬ – জুন ২০২৯)</span>
-            <span class="text-purple-900">পরিশোধিত: ${toBengaliDigits(reg.paidMonths)}/৩৬ মাস (${toBengaliDigits(pct36)}%)</span>
-          </div>
-          <div class="grid grid-cols-4 sm:grid-cols-6 gap-1.5">
-            ${BENGALI_MONTHS.map((mName, idx) => {
-              const paid = Boolean(member.deposits && member.deposits[idx]);
-              const shortMonth = mName.replace('২০২', '২');
-              return `<div class="smart-month-chip ${paid ? 'paid' : 'due'}">
-                <div>${toBengaliDigits(idx + 1)}. ${escapeHtmlSafe(shortMonth)}</div>
-                <div>${paid ? '✓ জমা' : '○ বাকি'}</div>
-              </div>`;
-            }).join('')}
-          </div>
-        </div>
-      ` : '';
-
-      // Build attached document image previews if enabled & available
-      const docPreviews = [];
-      if (showDocsImages) {
-        if (member.memberDoc && (member.memberDocType === 'image' || String(member.memberDoc).startsWith('data:image/'))) {
-          docPreviews.push({
-            label: `সদস্যের ডকুমেন্ট / NID (${member.memberDocName || 'সংযুক্ত ছবি'})`,
-            src: member.memberDoc
-          });
-        }
-        if (member.nomineeDoc && (member.nomineeDocType === 'image' || String(member.nomineeDoc).startsWith('data:image/'))) {
-          docPreviews.push({
-            label: `নমিনির ডকুমেন্ট / NID (${member.nomineeDocName || 'সংযুক্ত ছবি'})`,
-            src: member.nomineeDoc
-          });
-        }
-        if (Array.isArray(member.extraDocs)) {
-          member.extraDocs.forEach((d, idx) => {
-            if (d && d.dataUrl && (d.type === 'image' || String(d.dataUrl).startsWith('data:image/'))) {
-              docPreviews.push({
-                label: `অতিরিক্ত ডকুমেন্ট #${toBengaliDigits(idx + 1)}: ${d.name || 'ছবি'}`,
-                src: d.dataUrl
-              });
-            }
-          });
-        }
-      }
-
-      const docPreviewHtml = docPreviews.length > 0 ? `
-        <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 smart-form-avoid-break">
-          ${docPreviews.map(dp => `
-            <div class="border border-slate-200 rounded-xl p-2 bg-slate-50/70">
-              <div class="text-[11px] font-bold text-slate-700 mb-1.5 truncate">📎 ${escapeHtmlSafe(dp.label)}</div>
-              <img src="${dp.src}" alt="${escapeHtmlSafe(dp.label)}" class="w-full max-h-44 object-contain rounded-lg bg-white border border-slate-200">
+      const attachmentsSectionHtml = showDocsImages ? `
+        <div>
+          <div class="a4-section-bar">৩. সংযুক্ত জাতীয় পরিচয়পত্র / ডকুমেন্ট কপি (ATTACHMENTS)</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+            <div class="a4-doc-box">
+              <div style="font-size:10.5px; font-weight:700; color:#1b365d; margin-bottom:4px; display:flex; justify-content:space-between;">
+                <span>সংযুক্তি - ১: আবেদনকারীর NID / ডকুমেন্ট</span>
+                <span style="color:${hasMemberDocImg ? '#059669' : '#64748b'};">${hasMemberDocImg ? '✓ সংযুক্ত' : 'নেই'}</span>
+              </div>
+              <div class="a4-doc-img-wrap">
+                ${hasMemberDocImg
+                  ? `<img src="${member.memberDoc}" alt="আবেদনকারীর NID" class="a4-doc-img">`
+                  : `<span style="font-size:10.5px; color:#94a3b8; font-style:italic;">আবেদনকারীর NID / ডকুমেন্ট সংযুক্ত করা হয়নি</span>`
+                }
+              </div>
             </div>
-          `).join('')}
+            <div class="a4-doc-box">
+              <div style="font-size:10.5px; font-weight:700; color:#1b365d; margin-bottom:4px; display:flex; justify-content:space-between;">
+                <span>সংযুক্তি - ২: নমিনীর NID / ডকুমেন্ট</span>
+                <span style="color:${hasNomineeDocImg ? '#059669' : '#64748b'};">${hasNomineeDocImg ? '✓ সংযুক্ত' : 'নেই'}</span>
+              </div>
+              <div class="a4-doc-img-wrap">
+                ${hasNomineeDocImg
+                  ? `<img src="${member.nomineeDoc}" alt="নমিনীর NID" class="a4-doc-img">`
+                  : `<span style="font-size:10.5px; color:#94a3b8; font-style:italic;">নমিনীর NID / ডকুমেন্ট সংযুক্ত করা হয়নি</span>`
+                }
+              </div>
+            </div>
+          </div>
         </div>
       ` : '';
 
       bodyEl.innerHTML = `
-        <!-- OFFICIAL HEADER -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b-2 border-purple-900 pb-4 smart-form-avoid-break">
-          <div class="flex items-center gap-3">
-            <img src="${appState.orgLogo || DEFAULT_LOGO_SVG}" alt="সমিতির লোগো" class="w-16 h-16 rounded-2xl object-cover border-2 border-purple-900 bg-white p-0.5 shrink-0">
-            <div>
-              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-purple-900 text-white">অফিসিয়াল সদস্য তথ্য ও নিবন্ধন ফরম</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-purple-950 leading-tight mt-1">${escapeHtmlSafe(orgName)}</h2>
-              <p class="text-xs text-slate-600">${escapeHtmlSafe(orgAddress)} • স্থাপিত: ${escapeHtmlSafe(orgEst)}</p>
-            </div>
-          </div>
-          <div class="text-left sm:text-right text-xs bg-purple-50/80 border border-purple-200 rounded-xl px-3 py-2 shrink-0">
-            <div class="font-bold text-purple-950">ফরম নং: ${escapeHtmlSafe(formSerial)}</div>
-            <div class="text-slate-600 mt-0.5">সদস্য আইডি: <strong class="text-purple-900">#${toBengaliDigits(member.id)}</strong></div>
-            <div class="text-[11px] text-slate-500 mt-0.5">তারিখ: ${escapeHtmlSafe(generatedDate)}</div>
-          </div>
-        </div>
-
-        <!-- DUAL PORTRAIT & STATUS HEADER -->
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-stretch smart-form-avoid-break">
-          <div class="sm:col-span-7 flex items-center gap-3.5 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <img src="${member.memberPhoto || DEFAULT_AVATAR_SVG}" alt="${escapeHtmlSafe(member.name)}" class="w-20 h-24 rounded-xl object-cover border-2 border-purple-800 bg-white shrink-0 shadow-sm">
-            <div class="min-w-0 flex-1 space-y-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-md bg-purple-900 text-white text-[11px] font-bold">সদস্য #${toBengaliDigits(member.id)}</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800">✓ সক্রিয় সদস্য</span>
+        <!-- TOP BLOCK: HEADER + INTRO LETTER + APPLICANT PHOTO -->
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <img src="${appState.orgLogo || DEFAULT_LOGO_SVG}" alt="সমিতির লোগো" style="width:54px; height:54px; border-radius:50%; border:2px solid #1b365d; background:#fff; padding:2px; flex-shrink:0;">
+              <div>
+                <div style="font-size:17px; font-weight:700; color:#1b365d; line-height:1.15;">${escapeHtmlSafe(orgName)}</div>
+                <div style="font-size:11px; color:#475569; margin-top:1px;">${escapeHtmlSafe(orgAddress)} • স্থাপিত: জুলাই ২০২৬</div>
+                <div style="font-size:12.5px; font-weight:700; color:#0f172a; margin-top:2px;">সদস্যপদ আবেদন ও তথ্য ফর্ম <span style="color:#1b365d;">(MEMBERSHIP FORM)</span></div>
               </div>
-              <h3 class="text-lg font-bold text-slate-950 leading-snug">${escapeHtmlSafe(member.name)}</h3>
-              <p class="text-xs text-slate-600">ভর্তির তারিখ: <strong>${escapeHtmlSafe(member.joinDate || '০১ জুলাই ২০২৬')}</strong></p>
-              <div class="pt-1">
-                <div class="flex items-center justify-between text-[10px] font-bold text-slate-600 mb-0.5">
-                  <span>তথ্য ও ডকুমেন্ট সম্পূর্ণতা</span>
-                  <span class="text-purple-900">${toBengaliDigits(completeness)}%</span>
-                </div>
-                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-purple-700 to-emerald-500 rounded-full" style="width:${completeness}%"></div>
-                </div>
+            </div>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex-shrink:0;">
+              <div style="font-size:11px; font-weight:600; color:#334155;">তারিখ (Date): <strong style="color:#1b365d; border-bottom:1px solid #94a3b8; padding:0 4px;">${escapeHtmlSafe(dateStr)}</strong></div>
+              <div class="a4-id-box">
+                <div style="font-size:9.5px; font-weight:700; color:#92400e; text-transform:uppercase; letter-spacing:0.4px;">For Office Use Only • Unique Member ID</div>
+                <div class="a4-digit-cells">${renderDigitCells(uniqueMemberId)}</div>
               </div>
             </div>
           </div>
 
-          <div class="sm:col-span-5 flex items-center gap-3 p-3.5 rounded-xl bg-sky-50/70 border border-sky-200">
-            <img src="${member.nomineePhoto || DEFAULT_AVATAR_SVG}" alt="নমিনির ছবি" class="w-16 h-20 rounded-xl object-cover border-2 border-sky-500 bg-white shrink-0 shadow-sm">
-            <div class="min-w-0 flex-1 space-y-0.5">
-              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-sky-700 text-white">নমিনি / উত্তরাধিকারী</span>
-              <div class="text-sm font-bold text-slate-900 truncate mt-0.5">${escapeHtmlSafe(member.nomineeName || 'তথ্য যুক্ত করা হয়নি')}</div>
-              <div class="text-xs text-slate-600">সম্পর্ক: <strong>${escapeHtmlSafe(member.nomineeRelation || '—')}</strong></div>
-              <div class="text-[11px] text-slate-500">এনআইডি: ${escapeHtmlSafe(member.nomineeNid || '—')}</div>
+          <div class="a4-gold-divider"></div>
+
+          <!-- FORMAL APPLICATION INTRO + APPLICANT PASSPORT PHOTO -->
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:6px;">
+            <div style="flex:1; font-size:11.5px; line-height:1.45; color:#1e293b;">
+              <div><strong>বরাবর,</strong></div>
+              <div>পরিচালনা পর্ষদ, <strong>${escapeHtmlSafe(orgName)}</strong>।</div>
+              <div style="margin-top:2px;"><strong>বিষয়:</strong> প্রতিষ্ঠানের সদস্যপদ লাভের জন্য আবেদন ও সদস্য তথ্য নিবন্ধন।</div>
+              <div style="margin-top:3px; color:#334155;">মহোদয়, আমি আপনাদের প্রতিষ্ঠানের সদস্যপদ লাভের জন্য আবেদন করছি। আমার বিস্তারিত ব্যক্তিগত ও নমিনীর তথ্য নিচে প্রদান করা হলো:</div>
+              <div style="margin-top:6px; display:flex; align-items:center; gap:8px;">
+                <span style="font-weight:700; color:#1b365d; white-space:nowrap;">আবেদনকারীর নাম:</span>
+                <span style="flex:1; border:1px solid #1b365d; background:#f8fafc; padding:3px 10px; font-size:13px; font-weight:700; color:#0f172a; border-radius:3px;">${escapeHtmlSafe(member.name)}</span>
+              </div>
+            </div>
+            <div class="a4-photo-frame">
+              <img src="${member.memberPhoto || DEFAULT_AVATAR_SVG}" alt="${escapeHtmlSafe(member.name)}" class="a4-photo-img">
             </div>
           </div>
-        </div>
 
-        <!-- SECTION 1: PERSONAL & CONTACT INFORMATION -->
-        <div class="smart-form-avoid-break">
-          <div class="smart-form-section-title">১. সদস্যের ব্যক্তিগত ও যোগাযোগের তথ্য</div>
-          <table class="smart-info-table">
+          <!-- SECTION 1: INDIVIDUAL & CONTACT INFORMATION -->
+          <div class="a4-section-bar">১. ব্যক্তিগত ও যোগাযোগের তথ্য (INDIVIDUAL &amp; CONTACT INFORMATION)</div>
+          <table class="a4-field-table">
             <tbody>
               <tr>
-                <td class="smart-info-label">সদস্যের পূর্ণ নাম</td>
-                <td class="smart-info-value">${escapeHtmlSafe(member.name)}</td>
-                <td class="smart-info-label">সদস্য ক্রমিক / আইডি</td>
-                <td class="smart-info-value">#${toBengaliDigits(member.id)} (${escapeHtmlSafe(formSerial)})</td>
+                <td class="a4-lbl">সদস্যের পূর্ণ নাম</td>
+                <td class="a4-val">${escapeHtmlSafe(member.name)}</td>
+                <td class="a4-lbl">সদস্য ক্রমিক / আইডি</td>
+                <td class="a4-val">#${toBengaliDigits(member.id)} (${escapeHtmlSafe(uniqueMemberId)})</td>
               </tr>
               <tr>
-                <td class="smart-info-label">মোবাইল নম্বর</td>
-                <td class="smart-info-value">${escapeHtmlSafe(member.phone || 'যুক্ত করা হয়নি')}</td>
-                <td class="smart-info-label">ইমেইল ঠিকানা</td>
-                <td class="smart-info-value break-all">${escapeHtmlSafe(member.email || 'যুক্ত করা হয়নি')}</td>
+                <td class="a4-lbl">মোবাইল নম্বর (Mobile)</td>
+                <td class="a4-val">${escapeHtmlSafe(member.phone || '—')}</td>
+                <td class="a4-lbl">ইমেইল (Email ID)</td>
+                <td class="a4-val" style="word-break:break-all;">${escapeHtmlSafe(member.email || '—')}</td>
               </tr>
               <tr>
-                <td class="smart-info-label">জাতীয় পরিচয়পত্র (NID)</td>
-                <td class="smart-info-value">${escapeHtmlSafe(member.nid || 'যুক্ত করা হয়নি')}</td>
-                <td class="smart-info-label">ভর্তির তারিখ</td>
-                <td class="smart-info-value">${escapeHtmlSafe(member.joinDate || '০১ জুলাই ২০২৬')}</td>
+                <td class="a4-lbl">জাতীয় পরিচয়পত্র (NID)</td>
+                <td class="a4-val">${escapeHtmlSafe(member.nid || '—')}</td>
+                <td class="a4-lbl">ভর্তির তারিখ (Joining)</td>
+                <td class="a4-val">${escapeHtmlSafe(member.joinDate || '০১ জুলাই ২০২৬')}</td>
               </tr>
               <tr>
-                <td class="smart-info-label">প্রকল্পের মেয়াদ</td>
-                <td class="smart-info-value" colspan="3">${escapeHtmlSafe(projectDuration)} • মাসিক নির্ধারিত কিস্তি: ২,০০০ ৳</td>
+                <td class="a4-lbl">জাতীয়তা ও প্রকল্প মেয়াদ</td>
+                <td class="a4-val" colspan="3">বাংলাদেশী (Bangladeshi) • ${escapeHtmlSafe(projectDuration)} • মাসিক চাঁদা: ২,০০০ টাকা</td>
               </tr>
             </tbody>
           </table>
-        </div>
 
-        <!-- SECTION 2: NOMINEE INFORMATION -->
-        <div class="smart-form-avoid-break">
-          <div class="smart-form-section-title">২. নমিনি ও উত্তরাধিকারী সংক্রান্ত তথ্য</div>
-          <table class="smart-info-table">
-            <tbody>
-              <tr>
-                <td class="smart-info-label">নমিনির পূর্ণ নাম</td>
-                <td class="smart-info-value">${escapeHtmlSafe(member.nomineeName || 'যুক্ত করা হয়নি')}</td>
-                <td class="smart-info-label">সদস্যের সাথে সম্পর্ক</td>
-                <td class="smart-info-value">${escapeHtmlSafe(member.nomineeRelation || '—')}</td>
-              </tr>
-              <tr>
-                <td class="smart-info-label">নমিনির এনআইডি (NID)</td>
-                <td class="smart-info-value">${escapeHtmlSafe(member.nomineeNid || 'যুক্ত করা হয়নি')}</td>
-                <td class="smart-info-label">নমিনির ছবি ও ডকুমেন্ট</td>
-                <td class="smart-info-value">${member.nomineePhoto ? '✓ ছবি সংযুক্ত' : '○ ছবি নেই'} | ${member.nomineeDoc ? '✓ ডকুমেন্ট সংযুক্ত' : '○ ডকুমেন্ট নেই'}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <!-- SECTION 4: DOCUMENTS & VERIFICATION -->
-        <div class="smart-form-avoid-break">
-          <div class="smart-form-section-title">৩. সংযুক্ত ছবি ও ডকুমেন্টস যাচাইকরণ</div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded-lg border font-semibold ${member.memberPhoto ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-500'}">${member.memberPhoto ? '✓' : '○'} সদস্যের ছবি</span>
-            <span class="px-2.5 py-1 rounded-lg border font-semibold ${member.nomineePhoto ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-500'}">${member.nomineePhoto ? '✓' : '○'} নমিনির ছবি</span>
-            <span class="px-2.5 py-1 rounded-lg border font-semibold ${member.memberDoc ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-500'}">${member.memberDoc ? '✓' : '○'} সদস্যের ডকুমেন্ট/NID</span>
-            <span class="px-2.5 py-1 rounded-lg border font-semibold ${member.nomineeDoc ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-500'}">${member.nomineeDoc ? '✓' : '○'} নমিনির ডকুমেন্ট/NID</span>
-            <span class="px-2.5 py-1 rounded-lg border font-semibold ${extraDocsCount > 0 ? 'bg-sky-50 border-sky-300 text-sky-800' : 'bg-slate-50 border-slate-200 text-slate-500'}">📎 অতিরিক্ত ফাইল: ${toBengaliDigits(extraDocsCount)}টি</span>
-          </div>
-          ${docPreviewHtml}
-        </div>
-
-        <!-- SECTION 5: DECLARATION & SIGNATURES -->
-        <div class="pt-2 border-t border-slate-200 space-y-6 smart-form-avoid-break">
-          <div class="p-3 rounded-xl bg-purple-50/60 border border-purple-200/80 text-[11.5px] text-slate-700 leading-relaxed">
-            <strong class="text-purple-950">অঙ্গীকারনামা:</strong> আমি এতদ্বারা ঘোষণা করছি যে, উপরে প্রদত্ত আমার ব্যক্তিগত ও নমিনির সকল তথ্য সম্পূর্ণ সত্য ও সঠিক। আমি <strong>${escapeHtmlSafe(orgName)}</strong>-এর সকল বিধিমালা, নিয়মিত মাসিক সঞ্চয় এবং কমিটির সিদ্ধান্তসমূহ মেনে চলতে বাধ্য থাকব।
-          </div>
-          <div class="grid grid-cols-3 gap-4 pt-6 text-center text-xs">
-            <div>
-              <div class="border-t border-slate-400 pt-1.5 font-bold text-slate-800">সদস্যের স্বাক্ষর</div>
-              <div class="text-[10.5px] text-slate-500">${escapeHtmlSafe(member.name)}</div>
+          <!-- SECTION 2: DETAILS OF NOMINEE + NOMINEE PHOTO -->
+          <div class="a4-section-bar">২. নমিনীর তথ্য (DETAILS OF NOMINEE)</div>
+          <div style="font-size:10px; font-style:italic; color:#475569; margin:-2px 0 4px 2px;">*(আমি এতদ্বারা নিম্নবর্ণিত ব্যক্তিকে আমার নমিনী হিসেবে মনোনীত করছি।)*</div>
+          <div style="display:flex; align-items:stretch; gap:10px;">
+            <div style="flex:1;">
+              <table class="a4-field-table">
+                <tbody>
+                  <tr>
+                    <td class="a4-lbl" style="width:28%;">নমিনীর পূর্ণ নাম</td>
+                    <td class="a4-val" style="width:72%;">${escapeHtmlSafe(member.nomineeName || '—')}</td>
+                  </tr>
+                  <tr>
+                    <td class="a4-lbl">সদস্যের সাথে সম্পর্ক</td>
+                    <td class="a4-val">${escapeHtmlSafe(member.nomineeRelation || '—')}</td>
+                  </tr>
+                  <tr>
+                    <td class="a4-lbl">নমিনীর NID নম্বর</td>
+                    <td class="a4-val">${escapeHtmlSafe(member.nomineeNid || '—')}</td>
+                  </tr>
+                  <tr>
+                    <td class="a4-lbl">ছবি ও ডকুমেন্ট স্থিতি</td>
+                    <td class="a4-val">${member.nomineePhoto ? '✓ নমিনীর ছবি সংযুক্ত' : '○ ছবি নেই'} &nbsp;|&nbsp; ${member.nomineeDoc ? '✓ ডকুমেন্ট সংযুক্ত' : '○ ডকুমেন্ট নেই'}</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <div>
-              <div class="border-t border-slate-400 pt-1.5 font-bold text-slate-800">${escapeHtmlSafe(secretaryObj ? secretaryObj.role : 'সাধারণ সম্পাদক / কোষাধ্যক্ষ')}</div>
-              <div class="text-[10.5px] text-slate-500">${escapeHtmlSafe(secretaryObj ? secretaryObj.name : orgName)}</div>
-            </div>
-            <div>
-              <div class="border-t border-slate-400 pt-1.5 font-bold text-slate-800">${escapeHtmlSafe(presidentObj ? presidentObj.role : 'সভাপতি')}</div>
-              <div class="text-[10.5px] text-slate-500">${escapeHtmlSafe(presidentObj ? presidentObj.name : orgName)}</div>
+            <div class="a4-photo-frame-sm">
+              <img src="${member.nomineePhoto || DEFAULT_AVATAR_SVG}" alt="নমিনীর ছবি" class="a4-photo-img">
             </div>
           </div>
-          <div class="text-center text-[10px] text-slate-400 pt-1 border-t border-slate-100">
-            ডিজিটাল সিস্টেম কর্তৃক স্বয়ংক্রিয়ভাবে প্রস্তুতকৃত • ${escapeHtmlSafe(orgName)} (${escapeHtmlSafe(orgAddress)}) • ফরম নং: ${escapeHtmlSafe(formSerial)}
+
+          <!-- SECTION 3: ATTACHMENTS (SIDE-BY-SIDE COMPACT ON SAME A4 PAGE) -->
+          ${attachmentsSectionHtml}
+
+          <!-- SECTION 4: DECLARATION & UNDERTAKING -->
+          <div class="a4-section-bar">${showDocsImages ? '৪' : '৩'}. ঘোষণা ও অঙ্গীকারনামা (DECLARATION &amp; UNDERTAKING)</div>
+          <div style="font-size:10.5px; font-weight:700; color:#1b365d; margin-bottom:2px;">আমি নিম্নস্বাক্ষরকারী সজ্ঞানে ও স্বেচ্ছায় অঙ্গীকার করছি যে:</div>
+          <ul class="a4-decl-list">
+            <li>আমি <strong>${escapeHtmlSafe(orgName)}</strong>-এর মূল লক্ষ্য (স্থাবর সম্পত্তি বা লাভজনক ব্যবসায় যৌথ বিনিয়োগ) এবং সকল সংবিধিবদ্ধ নীতিমালা সম্পর্কে সম্যক অবগত।</li>
+            <li>আমি প্রতি মাসের নির্ধারিত তারিখের মধ্যে ২,০০০/- (দুই হাজার) টাকা মাসিক চাঁদা প্রদান করতে বাধ্য থাকব।</li>
+            <li>আমি প্রতিষ্ঠানের অভ্যন্তরীণ সকল আলোচনা, আর্থিক তথ্য এবং বিনিয়োগ সংক্রান্ত বিষয়ের গোপনীয়তা কঠোরভাবে রক্ষা করব।</li>
+            <li>আমি সচেতনভাবে স্বীকার করছি যে, নীতিমালার কোনো ব্যত্যয় ঘটলে বা ৩ মাস চাঁদা বকেয়া থাকলে কমিটি আমার সদস্যপদ বাতিল করার পূর্ণ অধিকার রাখবে।</li>
+          </ul>
+        </div>
+
+        <!-- BOTTOM BLOCK: SIGNATURES + OFFICE USE ONLY + FOOTER -->
+        <div>
+          <!-- Applicant & Witness Signatures -->
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; text-align:center; padding-top:26px; margin-bottom:10px; font-size:11px;">
+            <div>
+              <div style="border-top:1px solid #334155; padding-top:3px; font-weight:700; color:#0f172a;">আবেদনকারীর স্বাক্ষর ও তারিখ</div>
+            </div>
+            <div>
+              <div style="border-top:1px solid #334155; padding-top:3px; font-weight:700; color:#0f172a;">সাক্ষীর স্বাক্ষর (১)</div>
+            </div>
+            <div>
+              <div style="border-top:1px solid #334155; padding-top:3px; font-weight:700; color:#0f172a;">সাক্ষীর স্বাক্ষর (২)</div>
+            </div>
+          </div>
+
+          <!-- OFFICE USE ONLY BOX -->
+          <div class="a4-office-box">
+            <div style="text-align:center; font-size:10.5px; font-weight:700; color:#1b365d; letter-spacing:0.8px; margin-bottom:5px;">[ OFFICE USE ONLY ]</div>
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:11px; margin-bottom:22px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="font-weight:700; color:#1e293b;">সদস্যপদ আইডি (Member ID):</span>
+                <span class="a4-digit-cells" style="margin-top:0;">${renderDigitCells(uniqueMemberId)}</span>
+              </div>
+              <div style="font-weight:700; color:#1e293b;">ভর্তি ফি প্রাপ্তি: &nbsp; ☑ হ্যাঁ &nbsp;&nbsp; ☐ না</div>
+            </div>
+            <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; font-size:11px; text-align:center;">
+              <div style="width:190px; border-top:1px solid #334155; padding-top:3px; font-weight:700; color:#0f172a;">অ্যাকাউন্টিং অফিসার</div>
+              <div style="width:220px; border-top:1px solid #334155; padding-top:3px; font-weight:700; color:#0f172a;">
+                সভাপতি / সাধারণ সম্পাদক
+                ${presidentObj ? `<div style="font-size:9.5px; font-weight:500; color:#475569;">${escapeHtmlSafe(presidentObj.name)}</div>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Motto -->
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:6px; font-size:10px; color:#64748b;">
+            <span>${escapeHtmlSafe(orgName)} • ${escapeHtmlSafe(orgAddress)}</span>
+            <span style="font-weight:700; color:#1b365d;">• একতা • প্রগতি • নিরাপত্তা •</span>
+            <span>Version: 2.0</span>
           </div>
         </div>
       `;
@@ -7476,35 +7542,71 @@
       updateSmartFormAdminControls();
     }
 
-    function downloadSmartMemberFormPDF() {
+    async function downloadSmartMemberFormPDF() {
       if (!appState.adminUnlocked) {
         showToast('🔒 স্মার্ট সদস্য ফরম PDF ডাউনলোডের অ্যাক্সেস শুধুমাত্র অ্যাডমিনের। অ্যাডমিন পিন দিয়ে আনলক করুন।');
         requireAdminUnlocked(() => downloadSmartMemberFormPDF());
         return;
       }
       const member = appState.members.find(m => m.id === Number(selectedProfileMemberId)) || appState.members[0];
-      const el = document.getElementById('printableSmartMemberForm');
-      if (!el || !member) return;
+      const sourceEl = document.getElementById('printableSmartMemberForm');
+      if (!sourceEl || !member) return;
       renderSmartMemberForm(member);
+
       if (typeof html2pdf === 'undefined') {
         window.print();
         return;
       }
-      showToast(`⏳ সদস্য #${toBengaliDigits(member.id)} (${member.name})-এর স্মার্ট তথ্য ফরম PDF তৈরি হচ্ছে...`);
+
+      showToast(`⏳ সদস্য #${toBengaliDigits(member.id)} (${member.name})-এর ১ পৃষ্ঠার A4 PDF তৈরি হচ্ছে...`);
       const safeName = String(member.name || 'Member').replace(/[^a-zA-Z0-9ঀ-৿_-]+/g, '_').slice(0, 32);
-      const opt = {
-        margin: [6, 6, 6, 6],
-        filename: `Al_Falah_Member_Form_${member.id}_${safeName}.pdf`,
-        image: { type: 'jpeg', quality: 0.96 },
-        html2canvas: { scale: 2, useCORS: true, logging: false },
-        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      };
-      html2pdf().set(opt).from(el).save().then(() => {
-        showToast(`✅ সদস্য #${toBengaliDigits(member.id)}-এর স্মার্ট ফরম PDF ডাউনলোড সম্পন্ন!`);
-      }).catch(() => {
+      const filename = `Al_Falah_Member_Form_${member.id}_${safeName}.pdf`;
+
+      // Clone into an isolated top-left 794x1122 stage so scroll position & mobile width NEVER break A4 layout!
+      const stage = document.createElement('div');
+      stage.style.cssText = 'position:fixed; top:0; left:0; width:794px; height:1122px; overflow:hidden; background:#ffffff; z-index:-9999; pointer-events:none; opacity:1;';
+      const clone = sourceEl.cloneNode(true);
+      clone.classList.add('pdf-export-mode');
+      clone.style.width = '794px';
+      clone.style.height = '1122px';
+      clone.style.margin = '0';
+      stage.appendChild(clone);
+      document.body.appendChild(stage);
+
+      try {
+        const opt = {
+          margin: 0,
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            scrollX: 0,
+            scrollY: 0,
+            x: 0,
+            y: 0,
+            width: 794,
+            height: 1122,
+            windowWidth: 794,
+            windowHeight: 1122
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        const worker = html2pdf().set(opt).from(clone).toPdf();
+        const pdf = await worker.get('pdf');
+        // Guarantee strictly 1 single A4 page (never a blank trailing page 2)
+        while (pdf.internal.getNumberOfPages() > 1) {
+          pdf.deletePage(pdf.internal.getNumberOfPages());
+        }
+        pdf.save(filename);
+        showToast(`✅ সদস্য #${toBengaliDigits(member.id)}-এর ১ পৃষ্ঠার A4 PDF ডাউনলোড সম্পন্ন!`);
+      } catch (err) {
         showToast('⚠️ PDF তৈরি করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।');
-      });
+      } finally {
+        if (stage && stage.parentNode) stage.parentNode.removeChild(stage);
+      }
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
