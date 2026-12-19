@@ -1,20 +1,38 @@
 (function() {
-  // ====== আপনার GitHub রিপোজিটরি তথ্য ======
-  const FC_GITHUB_CONFIG = {
-    owner: 'mdfaruk6420',
-    repo: 'Al-Falah-Somobay-Somiti',
-    token: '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',
-    branch: 'main',
-    path: 'data/chats.json'
-  };
+  // ====== আপনার Firebase Realtime Database URL ======
+  const FC_FIREBASE_URL = 'https://al-falah-somiti-chatting-default-rtdb.asia-southeast1.firebasedatabase.app';
 
   let fcChatData = { admin: [], group: [] };
-  let fcFileSha = null;
   let fcMediaRecorder = null;
   let fcAudioChunks = [];
   let fcRecordingType = null;
 
-  // CSS এবং HTML অটোমেটিক পেজে যুক্ত করা
+  // ব্যবহারকারীর নাম (ব্রাউজারে সেভ থাকে, চাইলে বদলানো যাবে)
+  function getFcUserName() {
+    let name = localStorage.getItem('fc_user_name') || '';
+    if (!name.trim()) {
+      name = prompt('আপনার নাম লিখুন (যাতে অন্যরা চিনতে পারে কে মেসেজ পাঠিয়েছে):');
+      if (name && name.trim()) {
+        name = name.trim();
+        localStorage.setItem('fc_user_name', name);
+      } else {
+        return 'সদস্য';
+      }
+    }
+    return name.trim();
+  }
+
+  window.changeFcUserName = function() {
+    const current = localStorage.getItem('fc_user_name') || '';
+    const name = prompt('আপনার নাম পরিবর্তন করুন:', current);
+    if (name && name.trim()) {
+      localStorage.setItem('fc_user_name', name.trim());
+      alert('আপনার নাম সেভ হয়েছে: ' + name.trim());
+      renderFcMessages('admin');
+      renderFcMessages('group');
+    }
+  };
+
   function initFloatingChat() {
     if (document.getElementById('fc-chat-root')) return;
 
@@ -106,7 +124,7 @@
         height: 28px;
         border-radius: 50%;
         cursor: pointer;
-        font-size: 14px;
+        font-size: 13px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -234,10 +252,11 @@
         <div class="fc-header fc-header-admin">
           <div>
             <h4>সুপার এডমিনের সাথে কথা</h4>
-            <small>প্রাইভেট চ্যাট (GitHub Sync)</small>
+            <small>প্রাইভেট চ্যাট (লাইভ)</small>
           </div>
           <div class="fc-header-actions">
-            <button class="fc-icon-btn" title="সিঙ্ক করুন" onclick="window.syncChatsFromGitHub(true)">↻</button>
+            <button class="fc-icon-btn" title="নাম পরিবর্তন করুন" onclick="window.changeFcUserName()">👤</button>
+            <button class="fc-icon-btn" title="রিফ্রেশ করুন" onclick="window.syncChatsFromFirebase(true)">↻</button>
             <button class="fc-icon-btn" onclick="window.toggleChatBox('admin')">×</button>
           </div>
         </div>
@@ -256,10 +275,11 @@
         <div class="fc-header fc-header-group">
           <div>
             <h4>সকলের সাথে আড্ডা দিন</h4>
-            <small>গ্রুপ চ্যাট (GitHub Sync)</small>
+            <small>গ্রুপ চ্যাট (লাইভ)</small>
           </div>
           <div class="fc-header-actions">
-            <button class="fc-icon-btn" title="সিঙ্ক করুন" onclick="window.syncChatsFromGitHub(true)">↻</button>
+            <button class="fc-icon-btn" title="নাম পরিবর্তন করুন" onclick="window.changeFcUserName()">👤</button>
+            <button class="fc-icon-btn" title="রিফ্রেশ করুন" onclick="window.syncChatsFromFirebase(true)">↻</button>
             <button class="fc-icon-btn" onclick="window.toggleChatBox('group')">×</button>
           </div>
         </div>
@@ -276,17 +296,18 @@
     `;
     document.body.appendChild(root);
 
-    window.syncChatsFromGitHub(false);
-    setInterval(() => { if (isGitHubConfigured()) window.syncChatsFromGitHub(false); }, 30000);
+    window.syncChatsFromFirebase(false);
+    // প্রতি ৫ সেকেন্ডে অটো-সিঙ্ক
+    setInterval(() => {
+      const adminActive = document.getElementById('fcBoxAdmin')?.classList.contains('active');
+      const groupActive = document.getElementById('fcBoxGroup')?.classList.contains('active');
+      if (adminActive || groupActive) window.syncChatsFromFirebase(false);
+    }, 5000);
   }
 
   function setFcStatus(type, text) {
     const el = document.getElementById(type === 'admin' ? 'fcStatusAdmin' : 'fcStatusGroup');
     if (el) el.innerText = text;
-  }
-
-  function isGitHubConfigured() {
-    return FC_GITHUB_CONFIG.token && FC_GITHUB_CONFIG.token.trim().length > 10;
   }
 
   window.toggleChatBox = function(type) {
@@ -297,98 +318,55 @@
       adminBox.classList.toggle('active');
       if (adminBox.classList.contains('active')) {
         renderFcMessages('admin');
-        window.syncChatsFromGitHub(false);
+        window.syncChatsFromFirebase(true);
       }
     } else {
       adminBox.classList.remove('active');
       groupBox.classList.toggle('active');
       if (groupBox.classList.contains('active')) {
         renderFcMessages('group');
-        window.syncChatsFromGitHub(false);
+        window.syncChatsFromFirebase(true);
       }
     }
   };
 
-  window.syncChatsFromGitHub = async function(showMsg = false) {
-    const local = localStorage.getItem('fc_all_chats_v2');
-    if (local) fcChatData = JSON.parse(local);
-    renderFcMessages('admin');
-    renderFcMessages('group');
-
-    if (!isGitHubConfigured()) return;
+  window.syncChatsFromFirebase = async function(showMsg = false) {
     if (showMsg) { setFcStatus('admin', 'সিঙ্ক হচ্ছে...'); setFcStatus('group', 'সিঙ্ক হচ্ছে...'); }
-
-    const url = `https://api.github.com/repos/${FC_GITHUB_CONFIG.owner}/${FC_GITHUB_CONFIG.repo}/contents/${FC_GITHUB_CONFIG.path}?ref=${FC_GITHUB_CONFIG.branch}&t=${Date.now()}`;
     try {
-      const res = await fetch(url, {
-        headers: { 'Authorization': `Bearer ${FC_GITHUB_CONFIG.token}` }
-      });
-      if (res.status === 404) {
-        fcFileSha = null;
-        return;
-      }
+      const res = await fetch(`${FC_FIREBASE_URL}/chats.json?t=${Date.now()}`);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
-      fcFileSha = data.sha;
-      const decoded = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
-      fcChatData = JSON.parse(decoded);
-      localStorage.setItem('fc_all_chats_v2', JSON.stringify(fcChatData));
+      if (data) {
+        fcChatData.admin = data.admin ? Object.values(data.admin) : [];
+        fcChatData.group = data.group ? Object.values(data.group) : [];
+      } else {
+        fcChatData = { admin: [], group: [] };
+      }
       renderFcMessages('admin');
       renderFcMessages('group');
-      setFcStatus('admin', 'সিঙ্ক সম্পন্ন ✓');
-      setFcStatus('group', 'সিঙ্ক সম্পন্ন ✓');
+      setFcStatus('admin', 'লাইভ যুক্ত আছে ✓');
+      setFcStatus('group', 'লাইভ যুক্ত আছে ✓');
     } catch (e) {
-      setFcStatus('admin', 'অফলাইন মোড (লোকাল)');
-      setFcStatus('group', 'অফলাইন মোড (লোকাল)');
+      setFcStatus('admin', 'সংযোগ এরর: Rules চেক করুন');
+      setFcStatus('group', 'সংযোগ এরর: Rules চেক করুন');
     }
   };
 
-  async function pushChatsToGitHub(type) {
-    localStorage.setItem('fc_all_chats_v2', JSON.stringify(fcChatData));
+  async function pushMessageToFirebase(type, messageObj) {
+    fcChatData[type].push(messageObj);
     renderFcMessages(type);
-
-    if (!isGitHubConfigured()) {
-      setFcStatus(type, 'লোকালে সেভ হয়েছে');
-      return;
-    }
-
-    setFcStatus(type, 'GitHub-এ সেভ হচ্ছে...');
-    const url = `https://api.github.com/repos/${FC_GITHUB_CONFIG.owner}/${FC_GITHUB_CONFIG.repo}/contents/${FC_GITHUB_CONFIG.path}`;
+    setFcStatus(type, 'পাঠানো হচ্ছে...');
 
     try {
-      const checkRes = await fetch(`${url}?ref=${FC_GITHUB_CONFIG.branch}&t=${Date.now()}`, {
-        headers: { 'Authorization': `Bearer ${FC_GITHUB_CONFIG.token}` }
+      const res = await fetch(`${FC_FIREBASE_URL}/chats/${type}.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(messageObj)
       });
-      if (checkRes.ok) {
-        const checkData = await checkRes.json();
-        fcFileSha = checkData.sha;
-      }
-
-      const contentStr = JSON.stringify(fcChatData, null, 2);
-      const base64Content = btoa(unescape(encodeURIComponent(contentStr)));
-
-      const body = {
-        message: `Chat update (${type}) - ${new Date().toISOString()}`,
-        content: base64Content,
-        branch: FC_GITHUB_CONFIG.branch
-      };
-      if (fcFileSha) body.sha = fcFileSha;
-
-      const res = await fetch(url, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${FC_GITHUB_CONFIG.token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(body)
-      });
-
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const result = await res.json();
-      fcFileSha = result.content.sha;
-      setFcStatus(type, 'GitHub-এ অটো-সেভ সম্পন্ন ✓');
+      setFcStatus(type, 'পাঠানো হয়েছে ✓');
     } catch (e) {
-      setFcStatus(type, 'সেভ এরর: ' + e.message);
+      setFcStatus(type, 'পাঠাতে ব্যর্থ: ' + e.message);
     }
   }
 
@@ -396,6 +374,8 @@
     const container = document.getElementById(type === 'admin' ? 'fcMessagesAdmin' : 'fcMessagesGroup');
     if (!container) return;
     const msgs = fcChatData[type] || [];
+    const myName = localStorage.getItem('fc_user_name') || '';
+    const isAtBottom = container.scrollHeight - container.clientHeight <= container.scrollTop + 40;
     container.innerHTML = '';
 
     if (msgs.length === 0) {
@@ -406,18 +386,19 @@
     }
 
     msgs.forEach(m => {
+      const isMe = myName && m.name === myName;
       const div = document.createElement('div');
-      div.className = `fc-msg ${m.sender === 'me' ? (type === 'admin' ? 'self' : 'group-self') : 'other'}`;
+      div.className = `fc-msg ${isMe ? (type === 'admin' ? 'self' : 'group-self') : 'other'}`;
 
       let bodyHtml = '';
       if (m.msgType === 'text') bodyHtml = m.text;
       else if (m.msgType === 'image') bodyHtml = `<img src="${m.media}" onclick="window.open('${m.media}','_blank')" />`;
       else if (m.msgType === 'voice') bodyHtml = `<audio controls src="${m.media}"></audio>`;
 
-      div.innerHTML = `${bodyHtml}<span class="fc-msg-meta">${m.name || 'আপনি'} • ${m.time}</span>`;
+      div.innerHTML = `${bodyHtml}<span class="fc-msg-meta">${m.name || 'সদস্য'} • ${m.time}</span>`;
       container.appendChild(div);
     });
-    container.scrollTop = container.scrollHeight;
+    if (isAtBottom) container.scrollTop = container.scrollHeight;
   }
 
   window.sendFcText = function(type) {
@@ -425,15 +406,14 @@
     const text = input.value.trim();
     if (!text) return;
 
-    fcChatData[type].push({
-      sender: 'me',
-      name: 'আপনি',
+    const msg = {
+      name: getFcUserName(),
       msgType: 'text',
       text: text,
       time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
-    });
+    };
     input.value = '';
-    pushChatsToGitHub(type);
+    pushMessageToFirebase(type, msg);
   };
 
   window.handleFcImageUpload = function(event, type) {
@@ -451,14 +431,13 @@
         canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
         const compressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
 
-        fcChatData[type].push({
-          sender: 'me',
-          name: 'আপনি',
+        const msg = {
+          name: getFcUserName(),
           msgType: 'image',
           media: compressedBase64,
           time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
-        });
-        pushChatsToGitHub(type);
+        };
+        pushMessageToFirebase(type, msg);
       };
       img.src = e.target.result;
     };
@@ -487,14 +466,13 @@
         const blob = new Blob(fcAudioChunks, { type: 'audio/webm' });
         const reader = new FileReader();
         reader.onloadend = () => {
-          fcChatData[fcRecordingType].push({
-            sender: 'me',
-            name: 'আপনি',
+          const msg = {
+            name: getFcUserName(),
             msgType: 'voice',
             media: reader.result,
             time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' })
-          });
-          pushChatsToGitHub(fcRecordingType);
+          };
+          pushMessageToFirebase(fcRecordingType, msg);
         };
         reader.readAsDataURL(blob);
         stream.getTracks().forEach(t => t.stop());
