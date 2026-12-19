@@ -3,7 +3,7 @@
   const FC_GITHUB_CONFIG = {
     owner: 'mdfaruk6420',
     repo: 'Al-Falah-Somobay-Somiti',
-    token: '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',
+    token: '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',
     branch: 'main',
     path: 'data/chats.json'
   };
